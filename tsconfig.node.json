@@ -25,7 +25,6 @@
     "noUncheckedIndexedAccess": true,
 
     /* Additional options */
-    "baseUrl": ".",
     "paths": {
       "src/*": ["./src/*"]
     }
