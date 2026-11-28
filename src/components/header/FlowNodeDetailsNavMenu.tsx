@@ -7,8 +7,8 @@ import type {
   ApplicationStatusResource,
 } from "src/data/types/applicationTypes.ts";
 import type { ArgoCDStep } from "src/data/types/flowTypes.ts";
+import { FlowWebSocketContext } from "src/providers/contexts.ts";
 import { FlowMessageTypes } from "src/providers/flowWebSocket.ts";
-import { FlowWebSocketContext } from "src/providers/provider.tsx";
 import { getRepoCommitLink, getRepoPathLink } from "src/utils/gitUtil.ts";
 
 const ARGOCD_UI_URL = "https://argocd.osoriano.com";

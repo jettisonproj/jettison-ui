@@ -19,7 +19,7 @@ import { flowDefaultStepName, flowDefaultTriggerName } from "src/data/data.ts";
 import type { Flow as FlowType, Trigger } from "src/data/types/flowTypes.ts";
 import type { Workflow } from "src/data/types/workflowTypes.ts";
 import { localState } from "src/localState.ts";
-import { FlowsContext, WorkflowsContext } from "src/providers/provider.tsx";
+import { FlowsContext, WorkflowsContext } from "src/providers/contexts.ts";
 import {
   getRequiredParam,
   getTriggerRouteParam,

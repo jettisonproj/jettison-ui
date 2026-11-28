@@ -5,7 +5,7 @@ import styles from "src/components/websocketclosemodal/WebSocketCloseModal.modul
 import {
   WebErrorsContext,
   WebSocketCloseEventContext,
-} from "src/providers/provider.tsx";
+} from "src/providers/contexts.ts";
 
 function WebSocketCloseModal(): JSX.Element | null {
   const webErrors = useContext(WebErrorsContext);

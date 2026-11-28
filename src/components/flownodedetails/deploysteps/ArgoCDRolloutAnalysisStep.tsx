@@ -9,7 +9,7 @@ import {
 import { ArgoCDPod } from "src/components/flownodedetails/podresources/ArgoCDPodGrid.tsx";
 import type { Pod } from "src/data/types/podTypes.ts";
 import type { RolloutAnalysisStep } from "src/data/types/rolloutTypes.ts";
-import { PodsContext } from "src/providers/provider.tsx";
+import { PodsContext } from "src/providers/contexts.ts";
 import {
   APP_VERSION_LABEL,
   JETTISON_APP_LABEL,
