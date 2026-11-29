@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
+import checkFile from "eslint-plugin-check-file";
 import importPlugin from "eslint-plugin-import";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -38,6 +39,7 @@ export default defineConfig([
       react,
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
+      "check-file": checkFile,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
@@ -76,6 +78,7 @@ export default defineConfig([
           ],
         },
       ],
+      "check-file/no-index": "error",
     },
   },
   eslintConfigPrettier,
