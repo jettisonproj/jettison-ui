@@ -1,12 +1,12 @@
 import type { JSX } from "react";
 
 import styles from "src/components/flownodedetails/deploysteps/ArgoCDCanaryStep.module.css";
+import { ArgoCDRolloutAnalysisStep } from "src/components/flownodedetails/deploysteps/ArgoCDRolloutAnalysisStep.tsx";
+import { CANARY_STEP_DESCRIPTIONS } from "src/components/flownodedetails/deploysteps/canaryStepDescriptions.ts";
 import {
   CanaryStepNumber,
   CanaryStepStatus,
-} from "src/components/flownodedetails/deploysteps/ArgoCDCanaryStepBase.tsx";
-import { ArgoCDRolloutAnalysisStep } from "src/components/flownodedetails/deploysteps/ArgoCDRolloutAnalysisStep.tsx";
-import { CANARY_STEP_DESCRIPTIONS } from "src/components/flownodedetails/deploysteps/canaryStepDescriptions.ts";
+} from "src/components/flownodedetails/deploysteps/CanaryStepStatus.tsx";
 import type {
   RolloutCanaryStep,
   RolloutPauseStep,

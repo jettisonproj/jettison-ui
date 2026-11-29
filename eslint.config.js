@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
+import checkFile from "eslint-plugin-check-file";
 import importPlugin from "eslint-plugin-import";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -7,6 +8,8 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
+
+import { filenameMatchesExport } from "./eslint-rules/filename-matches-export.js";
 
 export default defineConfig([
   globalIgnores(["coverage", "dist"]),
@@ -76,6 +79,48 @@ export default defineConfig([
           ],
         },
       ],
+    },
+  },
+  {
+    // File naming: PascalCase for components (*.tsx), camelCase for modules (*.ts)
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: [
+      // Declaration files: vite-env.d.ts and generated *.module.css.d.ts
+      "**/*.d.ts",
+      // Entry point
+      "src/main.tsx",
+      // Non-component helpers that need JSX
+      "src/components/flow/flowComponentsUtil.tsx",
+    ],
+    plugins: {
+      "check-file": checkFile,
+      local: { rules: { "filename-matches-export": filenameMatchesExport } },
+    },
+    rules: {
+      "check-file/filename-naming-convention": [
+        "error",
+        { "**/*.tsx": "PASCAL_CASE", "**/*.ts": "CAMEL_CASE" },
+        // Check foo.test.ts as "foo"
+        { ignoreMiddleExtensions: true },
+      ],
+      "check-file/folder-naming-convention": [
+        "error",
+        { "src/**/": "FLAT_CASE" },
+      ],
+    },
+  },
+  {
+    // Component files must export a component named after the file
+    files: ["src/**/*.tsx"],
+    ignores: [
+      "src/main.tsx",
+      "src/components/flow/flowComponentsUtil.tsx",
+      // Files exporting a family of related components, none named after the file
+      "src/components/flow/graph/nodes/steps/FlowGraphArgoCDBadge.tsx",
+      "src/components/header/NavHeader.tsx",
+    ],
+    rules: {
+      "local/filename-matches-export": "error",
     },
   },
   eslintConfigPrettier,

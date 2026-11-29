@@ -9,7 +9,7 @@ import { Repos } from "src/components/repos/Repos.tsx";
 import { WebErrorToasts } from "src/components/weberrortoasts/WebErrorToasts.tsx";
 import { WebSocketCloseModal } from "src/components/websocketclosemodal/WebSocketCloseModal.tsx";
 import "src/main.css";
-import { Provider } from "src/providers/provider.tsx";
+import { Provider } from "src/providers/Provider.tsx";
 import { routes } from "src/routes.ts";
 
 createRoot(document.getElementById("root") as Element).render(

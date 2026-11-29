@@ -5,7 +5,7 @@ import styles from "src/components/flownodedetails/deploysteps/ArgoCDCanaryStep.
 import {
   CanaryStepNumber,
   CanaryStepStatus,
-} from "src/components/flownodedetails/deploysteps/ArgoCDCanaryStepBase.tsx";
+} from "src/components/flownodedetails/deploysteps/CanaryStepStatus.tsx";
 import { ArgoCDPod } from "src/components/flownodedetails/podresources/ArgoCDPodGrid.tsx";
 import type { Pod } from "src/data/types/podTypes.ts";
 import type { RolloutAnalysisStep } from "src/data/types/rolloutTypes.ts";

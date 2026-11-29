@@ -1,6 +1,6 @@
 import type { JSX } from "react";
 
-import styles from "src/components/flownodedetails/deploysteps/ArgoCDCanaryStepBase.module.css";
+import styles from "src/components/flownodedetails/deploysteps/CanaryStepStatus.module.css";
 
 interface CanaryStepStatusProps {
   rolloutAbort: boolean | undefined;
