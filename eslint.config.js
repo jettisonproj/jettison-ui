@@ -57,6 +57,11 @@ export default defineConfig([
       "@typescript-eslint/explicit-function-return-type": "error",
       "import/no-unresolved": ["error", { ignore: ["\\.svg$"] }],
       "import/exports-last": "error",
+      "import/extensions": [
+        "error",
+        "ignorePackages",
+        { checkTypeImports: true },
+      ],
       "object-shorthand": "error",
       "@typescript-eslint/no-restricted-imports": [
         "error",
