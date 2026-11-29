@@ -5,7 +5,7 @@ import { Header } from "src/components/header/Header.tsx";
 import { ReposNavHeader } from "src/components/header/NavHeader.tsx";
 import { LoadIcon } from "src/components/icons/LoadIcon.tsx";
 import { Repo } from "src/components/repos/Repo.tsx";
-import { FlowsContext, WorkflowsContext } from "src/providers/provider.tsx";
+import { FlowsContext, WorkflowsContext } from "src/providers/contexts.ts";
 import { getPushPrFlows, getPushPrWorkflows } from "src/utils/flowUtil.ts";
 import { getRepoOrgAndName, sortByRepoName } from "src/utils/gitUtil.ts";
 

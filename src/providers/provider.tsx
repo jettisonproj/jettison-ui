@@ -1,5 +1,5 @@
-import type { Dispatch, JSX, ReactNode, SetStateAction } from "react";
-import { createContext, useEffect, useRef, useState } from "react";
+import type { JSX, ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Application } from "src/data/types/applicationTypes.ts";
 import type { PushPrFlows } from "src/data/types/flowTypes.ts";
@@ -8,41 +8,23 @@ import type { ResourceList } from "src/data/types/resourceTypes.ts";
 import type { Rollout } from "src/data/types/rolloutTypes.ts";
 import type { WebError } from "src/data/types/webErrorTypes.ts";
 import type { Workflow } from "src/data/types/workflowTypes.ts";
-import type { TimestampFormat } from "src/localState.ts";
 import { localState } from "src/localState.ts";
+import {
+  ApplicationsContext,
+  ContainerLogsContext,
+  FlowsContext,
+  FlowWebSocketContext,
+  initialTimestampFormat,
+  PodsContext,
+  RolloutsContext,
+  SetTimestampFormatContext,
+  TimestampFormatContext,
+  WebErrorsContext,
+  WebSocketCloseEventContext,
+  WorkflowsContext,
+} from "src/providers/contexts.ts";
 import { flowWebSocket } from "src/providers/flowWebSocket.ts";
 import { ResourceEventHandler } from "src/providers/resourceEventHandler.ts";
-
-const FlowWebSocketContext = createContext(flowWebSocket);
-const WebSocketCloseEventContext = createContext(null as CloseEvent | null);
-
-const initialTimestampFormat = localState.getTimestampFormat();
-const TimestampFormatContext = createContext(initialTimestampFormat);
-const SetTimestampFormatContext = createContext((() => {
-  // Use no-op as the default, which is not expected to actually be called
-}) as Dispatch<SetStateAction<TimestampFormat>>);
-
-const FlowsContext = createContext(null as Map<string, PushPrFlows> | null);
-
-const ApplicationsContext = createContext(
-  null as Map<string, Map<string, Application>> | null,
-);
-
-const RolloutsContext = createContext(
-  null as Map<string, Map<string, Rollout>> | null,
-);
-
-const WorkflowsContext = createContext(
-  null as Map<string, Map<string, Map<string, Workflow>>> | null,
-);
-
-const PodsContext = createContext(null as Map<string, Map<string, Pod>> | null);
-
-const ContainerLogsContext = createContext(
-  null as Map<string, Map<string, Map<string, Set<string>>>> | null,
-);
-
-const WebErrorsContext = createContext(null as WebError[] | null);
 
 interface ProviderProps {
   children: ReactNode;
@@ -191,17 +173,4 @@ function Provider({ children }: ProviderProps): JSX.Element {
   );
 }
 
-export {
-  ApplicationsContext,
-  ContainerLogsContext,
-  FlowsContext,
-  FlowWebSocketContext,
-  PodsContext,
-  Provider,
-  RolloutsContext,
-  SetTimestampFormatContext,
-  TimestampFormatContext,
-  WebErrorsContext,
-  WebSocketCloseEventContext,
-  WorkflowsContext,
-};
+export { Provider };

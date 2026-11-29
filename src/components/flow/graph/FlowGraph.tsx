@@ -1,11 +1,11 @@
-import type { GraphEdge, Node } from "@dagrejs/dagre";
-import dagre from "@dagrejs/dagre";
+import type { EdgeLabel, GraphLabel, NodeLabel } from "@dagrejs/dagre";
+import { graphlib, layout } from "@dagrejs/dagre";
 import type { JSX, ReactNode } from "react";
 
 import styles from "src/components/flow/graph/FlowGraph.module.css";
 
 /* Describes the node input used for generating a graph */
-interface FlowNode {
+interface FlowNode extends NodeLabel {
   label: string;
   width: number;
   height: number;
@@ -13,7 +13,7 @@ interface FlowNode {
 }
 
 /* Describes the edge input used for generating a graph */
-interface FlowEdge {
+interface FlowEdge extends EdgeLabel {
   v: string;
   w: string;
   label: string;
@@ -26,9 +26,9 @@ interface FlowEdge {
 function getDagreGraph(
   nodes: FlowNode[],
   edges: FlowEdge[],
-): dagre.graphlib.Graph<FlowNode> {
+): graphlib.Graph<GraphLabel, FlowNode, FlowEdge> {
   // Create a new directed graph
-  const dagreGraph = new dagre.graphlib.Graph<FlowNode>();
+  const dagreGraph = new graphlib.Graph<GraphLabel, FlowNode, FlowEdge>();
 
   // Set an empty object for the graph label
   dagreGraph.setGraph({ rankdir: "LR" });
@@ -42,12 +42,12 @@ function getDagreGraph(
 
   // Add edges to the graph.
   for (const edge of edges) {
-    const { v, w, label } = edge;
-    dagreGraph.setEdge(v, w, { label });
+    const { v, w } = edge;
+    dagreGraph.setEdge(v, w, edge);
   }
 
   // Update graph with layout info
-  dagre.layout(dagreGraph);
+  layout(dagreGraph);
 
   return dagreGraph;
 }
@@ -101,10 +101,7 @@ function FlowGraph({ flowNodes, flowEdges }: FlowGraphProps): JSX.Element {
           {edgeLabels.map((edgeLabel) => (
             // The edgeLabel should contain the FlowEdge fields,
             // so cast the "label" field
-            <FlowGraphEdge
-              key={edgeLabel.label as string}
-              edgeLabel={edgeLabel}
-            />
+            <FlowGraphEdge key={edgeLabel.label} edgeLabel={edgeLabel} />
           ))}
         </g>
       </svg>
@@ -113,10 +110,16 @@ function FlowGraph({ flowNodes, flowEdges }: FlowGraphProps): JSX.Element {
 }
 
 interface FlowGraphNodeProps {
-  nodeLabel: Node<FlowNode>;
+  nodeLabel: FlowNode;
 }
 function FlowGraphNode({ nodeLabel }: FlowGraphNodeProps): JSX.Element {
   const { width, height, x, y, children } = nodeLabel;
+  if (x == null || y == null) {
+    throw new FlowGraphError(
+      "invalid dagre nodeLabel: x or y position was null",
+    );
+  }
+
   // Since (x, y) is at the center of the node, calculate the left x (lx)
   // and top y (ty) for use with rect
   const lx = x - width / 2;
@@ -141,10 +144,13 @@ function FlowGraphNode({ nodeLabel }: FlowGraphNodeProps): JSX.Element {
 }
 
 interface FlowGraphEdgeProps {
-  edgeLabel: GraphEdge;
+  edgeLabel: FlowEdge;
 }
 function FlowGraphEdge({ edgeLabel }: FlowGraphEdgeProps): JSX.Element {
   const { points } = edgeLabel;
+  if (points == null) {
+    throw new FlowGraphError("invalid dagre edgeLabel: points was null");
+  }
   const [startPoint, centerPoint, endPoint] = points;
   if (startPoint == null || centerPoint == null || endPoint == null) {
     throw new FlowGraphError("invalid dagre edgeLabel: point was null");

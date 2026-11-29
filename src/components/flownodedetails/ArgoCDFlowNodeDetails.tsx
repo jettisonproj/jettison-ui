@@ -11,7 +11,7 @@ import { FlowNodeDetailsNavHeader } from "src/components/header/NavHeader.tsx";
 import type { ApplicationStatusResource } from "src/data/types/applicationTypes.ts";
 import type { ArgoCDStep } from "src/data/types/flowTypes.ts";
 import type { Workflow } from "src/data/types/workflowTypes.ts";
-import { ApplicationsContext } from "src/providers/provider.tsx";
+import { ApplicationsContext } from "src/providers/contexts.ts";
 import { getRolloutResource } from "src/utils/applicationUtil.ts";
 import { getWorkflowRevision } from "src/utils/workflowUtil.ts";
 

@@ -11,12 +11,6 @@ interface ResourceList {
 }
 
 type Resource =
-  | Flow
-  | Application
-  | Rollout
-  | Workflow
-  | Pod
-  | ContainerLog
-  | WebError;
+  Flow | Application | Rollout | Workflow | Pod | ContainerLog | WebError;
 
 export type { Resource, ResourceList };

@@ -9,13 +9,13 @@ import type { Container } from "src/data/types/podTypes.ts";
 import { POD_NOT_FOUND_WEB_ERROR } from "src/data/types/webErrorTypes.ts";
 import type { NodePhase } from "src/data/types/workflowTypes.ts";
 import { NodePhases } from "src/data/types/workflowTypes.ts";
-import { FlowMessageTypes } from "src/providers/flowWebSocket.ts";
 import {
   ContainerLogsContext,
   FlowWebSocketContext,
   PodsContext,
   WebErrorsContext,
-} from "src/providers/provider.tsx";
+} from "src/providers/contexts.ts";
+import { FlowMessageTypes } from "src/providers/flowWebSocket.ts";
 import {
   getContainerLogUiUrl,
   getLogArchiveUiUrl,

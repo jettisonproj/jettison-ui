@@ -6,7 +6,7 @@ import { TimestampFormats } from "src/localState.ts";
 import {
   SetTimestampFormatContext,
   TimestampFormatContext,
-} from "src/providers/provider.tsx";
+} from "src/providers/contexts.ts";
 import { formatTimestamp, getNextTickSeconds } from "src/utils/dateUtil.ts";
 
 function getNextTimestampFormat(

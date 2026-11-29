@@ -14,7 +14,7 @@ import type { Workflow } from "src/data/types/workflowTypes.ts";
 import {
   ApplicationsContext,
   RolloutsContext,
-} from "src/providers/provider.tsx";
+} from "src/providers/contexts.ts";
 import { getStepDetailsLink } from "src/utils/flowUtil.ts";
 import { getDisplayRepoPath, getRepoPathLink } from "src/utils/gitUtil.ts";
 import { getLastWorkflowNodeForStep } from "src/utils/workflowUtil.ts";

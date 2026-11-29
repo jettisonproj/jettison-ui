@@ -5,7 +5,7 @@ import { ArgoCDCanaryStep } from "src/components/flownodedetails/deploysteps/Arg
 import styles from "src/components/flownodedetails/deploysteps/ArgoCDDeploySteps.module.css";
 import type { ApplicationStatusResource } from "src/data/types/applicationTypes.ts";
 import type { Rollout } from "src/data/types/rolloutTypes.ts";
-import { RolloutsContext } from "src/providers/provider.tsx";
+import { RolloutsContext } from "src/providers/contexts.ts";
 import { APP_VERSION_LABEL } from "src/utils/resourceUtil.ts";
 
 /* This should stay in sync with the CSS constant (--content-width) */

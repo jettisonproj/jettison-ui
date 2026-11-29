@@ -17,7 +17,7 @@ import {
   FlowsContext,
   RolloutsContext,
   WorkflowsContext,
-} from "src/providers/provider.tsx";
+} from "src/providers/contexts.ts";
 import { routes } from "src/routes.ts";
 import { getPushPrFlows, getPushPrWorkflows } from "src/utils/flowUtil.ts";
 import { getRepoOrgAndName } from "src/utils/gitUtil.ts";

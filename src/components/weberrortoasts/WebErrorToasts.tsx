@@ -3,7 +3,7 @@ import { useCallback, useContext, useMemo, useState } from "react";
 
 import styles from "src/components/weberrortoasts/WebErrorToasts.module.css";
 import type { WebError } from "src/data/types/webErrorTypes.ts";
-import { WebErrorsContext } from "src/providers/provider.tsx";
+import { WebErrorsContext } from "src/providers/contexts.ts";
 
 function WebErrorToasts(): JSX.Element | null {
   const allWebErrors = useContext(WebErrorsContext);

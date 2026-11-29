@@ -25,7 +25,7 @@ import type { Workflow } from "src/data/types/workflowTypes.ts";
 import {
   ApplicationsContext,
   RolloutsContext,
-} from "src/providers/provider.tsx";
+} from "src/providers/contexts.ts";
 import { prTriggerRoute, pushTriggerRoute, routes } from "src/routes.ts";
 import { getStepDetailsLink } from "src/utils/flowUtil.ts";
 import {

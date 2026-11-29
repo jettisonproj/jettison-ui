@@ -5,11 +5,11 @@ import styles from "src/components/flownodedetails/podresources/ArgoCDPodGrid.mo
 import type { ApplicationStatusResource } from "src/data/types/applicationTypes.ts";
 import type { Pod } from "src/data/types/podTypes.ts";
 import { PodPhases } from "src/data/types/podTypes.ts";
+import { FlowWebSocketContext, PodsContext } from "src/providers/contexts.ts";
 import {
   FlowMessageTypes,
   ResourceSubscriptionTypes,
 } from "src/providers/flowWebSocket.ts";
-import { FlowWebSocketContext, PodsContext } from "src/providers/provider.tsx";
 import {
   APP_VERSION_LABEL,
   JETTISON_APP_LABEL,
