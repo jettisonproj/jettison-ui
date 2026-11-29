@@ -70,7 +70,7 @@ export default defineConfig([
         {
           patterns: [
             {
-              group: ["./*", "../*"],
+              group: [".", "..", "./*", "../*"],
               message:
                 "Relative imports (including type imports) are not allowed. Use path aliases instead.",
               allowTypeImports: false, // Explicitly catches `import type`
@@ -79,7 +79,19 @@ export default defineConfig([
         },
       ],
       "check-file/no-index": "error",
+      "check-file/filename-naming-convention": [
+        "error",
+        {
+          "**/!(main|flowComponentsUtil).tsx": "PASCAL_CASE",
+          "**/*.module.css.d.ts": "PASCAL_CASE",
+          "**/!(*.module.css.d).ts": "CAMEL_CASE",
+        },
+        {
+          ignoreMiddleExtensions: true,
+        },
+      ],
     },
   },
+  // todo consider css file linting
   eslintConfigPrettier,
 ]);
