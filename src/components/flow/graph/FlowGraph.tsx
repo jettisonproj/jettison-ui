@@ -99,8 +99,6 @@ function FlowGraph({ flowNodes, flowEdges }: FlowGraphProps): JSX.Element {
             <FlowGraphNode key={nodeLabel.label} nodeLabel={nodeLabel} />
           ))}
           {edgeLabels.map((edgeLabel) => (
-            // The edgeLabel should contain the FlowEdge fields,
-            // so cast the "label" field
             <FlowGraphEdge key={edgeLabel.label} edgeLabel={edgeLabel} />
           ))}
         </g>
