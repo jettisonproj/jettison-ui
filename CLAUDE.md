@@ -34,7 +34,7 @@ WebSocket → FlowWebSocket → ResourceEventHandler → Context Providers → C
 
 1. A single WebSocket connection (`src/providers/flowWebSocket.ts`) receives `ResourceList` messages from the backend.
 2. `ResourceEventHandler` (`src/providers/resourceEventHandler.ts`) parses and merges updates into typed state maps.
-3. Context providers in `src/providers/provider.tsx` hold the canonical state and distribute it.
+3. Context providers in `src/providers/Provider.tsx` hold the canonical state and distribute it.
 4. Components read from contexts via `useContext()` — no global state library (Redux, Zustand) is used.
 
 ### State Shape
@@ -72,7 +72,7 @@ React Router v7. Key routes defined in `src/routes.ts`:
 | File                                            | Role                                                                      |
 | ----------------------------------------------- | ------------------------------------------------------------------------- |
 | `src/main.tsx`                                  | React root, router setup, provider wrapping                               |
-| `src/providers/provider.tsx`                    | All context definitions and WebSocket message dispatch                    |
+| `src/providers/Provider.tsx`                    | All context definitions and WebSocket message dispatch                    |
 | `src/providers/resourceEventHandler.ts`         | Parses WebSocket messages, merges into state                              |
 | `src/components/flow/Flow.tsx`                  | Main flow page orchestrating graph + history                              |
 | `src/components/flow/graph/graph/FlowGraph.tsx` | Dagre SVG graph rendering                                                 |
