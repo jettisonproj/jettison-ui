@@ -2,7 +2,7 @@ import type { JSX } from "react";
 
 import styles from "src/components/flow/graph/nodes/FlowGraphNode.module.css";
 import { FlowGraphNode } from "src/components/flow/graph/nodes/FlowGraphNode.tsx";
-import type { WorkflowPendingGraphNodeProps } from "src/components/flow/history/selected/nodes/WorkflowGraphNodeBase.ts";
+import type { WorkflowPendingGraphNodeProps } from "src/components/flow/history/selected/nodes/workflowGraphNodeBase.ts";
 import { flowDefaultStepName } from "src/data/data.ts";
 import { StepSources } from "src/data/types/flowTypes.ts";
 import {
