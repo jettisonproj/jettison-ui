@@ -15,7 +15,10 @@ import {
   JETTISON_APP_LABEL,
   POD_APP_LABEL,
 } from "src/utils/resourceUtil.ts";
-import { getContainerLogUiUrl } from "src/utils/workflowUtil.ts";
+import {
+  getContainerLogUiUrl,
+  getLogArchiveUiUrl,
+} from "src/utils/workflowUtil.ts";
 
 interface ArgoCDPodGridProps {
   rolloutResource: ApplicationStatusResource | null;
@@ -97,6 +100,7 @@ function ArgoCDNamespacePodGrid({
         <ArgoCDPod
           key={pod.metadata.name}
           pod={pod}
+          showPodArtifacts={false}
           lastWorkflowRevision={lastWorkflowRevision}
         />
       ))}
@@ -106,11 +110,19 @@ function ArgoCDNamespacePodGrid({
 
 interface ArgoCDPodProps {
   pod: Pod;
+  // Show a link to the pod artifacts (e.g. for integration test pods)
+  showPodArtifacts: boolean;
   lastWorkflowRevision: string | undefined;
 }
-function ArgoCDPod({ pod, lastWorkflowRevision }: ArgoCDPodProps): JSX.Element {
+function ArgoCDPod({
+  pod,
+  showPodArtifacts,
+  lastWorkflowRevision,
+}: ArgoCDPodProps): JSX.Element {
   const { namespace, name: podName } = pod.metadata;
   const { phase: podPhase, containerStatuses } = pod.status;
+  const podVersion = pod.metadata.labels?.[APP_VERSION_LABEL];
+  const appName = pod.metadata.labels?.[JETTISON_APP_LABEL];
   const numContainers = containerStatuses?.length ?? "-";
   const readyContainers =
     containerStatuses?.reduce(
@@ -124,10 +136,7 @@ function ArgoCDPod({ pod, lastWorkflowRevision }: ArgoCDPodProps): JSX.Element {
   switch (podPhase) {
     case PodPhases.Succeeded:
     case PodPhases.Running:
-      if (
-        lastWorkflowRevision == null ||
-        lastWorkflowRevision === pod.metadata.labels?.[APP_VERSION_LABEL]
-      ) {
+      if (lastWorkflowRevision == null || lastWorkflowRevision === podVersion) {
         itemClassName = `${styles.podGridItem} ${styles.podGridSuccess}`;
         iconComponent = (
           <i className={`nf nf-fa-circle_check ${styles.podGridIcon}`} />
@@ -189,6 +198,21 @@ function ArgoCDPod({ pod, lastWorkflowRevision }: ArgoCDPodProps): JSX.Element {
             />
             View Pod Logs
           </a>
+          {showPodArtifacts && (
+            <a
+              className={styles.podGridMenuItem}
+              href={getLogArchiveUiUrl(
+                `rollout-artifacts/${namespace}/${appName}/${podVersion}/${podName}/`,
+              )}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <i
+                className={`nf nf-fa-external_link ${styles.podGridMenuItemIcon}`}
+              />
+              View Pod Artifacts
+            </a>
+          )}
         </div>
       </div>
     </>
