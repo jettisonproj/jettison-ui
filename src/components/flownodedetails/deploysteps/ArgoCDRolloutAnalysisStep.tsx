@@ -163,6 +163,7 @@ function ArgoCDAnalysisPodGrid({
           key={pod.metadata.name}
           pod={pod}
           lastWorkflowRevision={lastWorkflowRevision}
+          showPodArtifacts={true}
         />
       ))}
     </div>
