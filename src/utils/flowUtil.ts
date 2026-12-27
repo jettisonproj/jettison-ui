@@ -8,6 +8,8 @@ import type {
 import { TriggerSources } from "src/data/types/flowTypes.ts";
 import type { Workflow } from "src/data/types/workflowTypes.ts";
 import { getTriggerRoute, routes } from "src/routes.ts";
+import { getGithubRepoOrgName } from "src/utils/gitUtil.ts";
+import { getGiteaRepoOrgName } from "src/utils/gitUtil.ts";
 
 const BUILD_DISPLAY_NAME = "BUILD";
 const PUBLISH_DISPLAY_NAME = "PUBLISH";
@@ -70,15 +72,17 @@ function getFlowTrigger(flow: Flow): Trigger {
 /* Get whether the flow is a PR flow, based on the trigger type */
 function isPullRequestTrigger(trigger: Trigger): boolean {
   switch (trigger.triggerSource) {
+    case TriggerSources.GiteaPush:
     case TriggerSources.GitHubPush:
       return false;
+    case TriggerSources.GiteaPullRequest:
     case TriggerSources.GitHubPullRequest:
       return true;
     default:
       trigger satisfies never;
-      console.log("unknown trigger");
+      console.log("unknown trigger when check for pull request trigger");
       console.log(trigger);
-      throw new FlowUtilError("invalid trigger");
+      throw new FlowUtilError("invalid trigger when checking for pull request trigger");
   }
 }
 
@@ -144,6 +148,22 @@ function getPushPrWorkflows(
   return [pushWorkflows, prWorkflows];
 }
 
+function getRepoOrgNameForTrigger(trigger: Trigger) {
+  switch (trigger.triggerSource) {
+    case TriggerSources.GiteaPush:
+    case TriggerSources.GitHubPush:
+      return getGithubRepoOrgName(trigger.repoUrl);
+    case TriggerSources.GiteaPullRequest:
+    case TriggerSources.GitHubPullRequest:
+      return getGiteaRepoOrgName(trigger.repoUrl);
+    default:
+      trigger satisfies never;
+      console.log("unknown trigger when getting repo org and name");
+      console.log(trigger);
+      throw new FlowUtilError("invalid trigger when getting repo org and name");
+  }
+}
+
 class FlowUtilError extends Error {
   constructor(message: string) {
     super(message);
@@ -158,6 +178,7 @@ export {
   getFlowTrigger,
   getPushPrFlows,
   getPushPrWorkflows,
+  getRepoOrgNameForTrigger,
   getStepDetailsLink,
   getTriggerDetailsLink,
   getTriggerDisplayName,
