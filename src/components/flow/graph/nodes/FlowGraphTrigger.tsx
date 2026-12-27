@@ -26,6 +26,19 @@ function FlowGraphTrigger({
         <FlowGraphGitHubTrigger
           repoOrg={repoOrg}
           repoName={repoName}
+          titleIconClass="nf-fa-github"
+          trigger={trigger}
+          isPrFlow={isPrFlow}
+          workflows={workflows}
+        />
+      );
+    case TriggerSources.GiteaPullRequest:
+    case TriggerSources.GiteaPush:
+      return (
+        <FlowGraphGitHubTrigger
+          repoOrg={repoOrg}
+          repoName={repoName}
+          titleIconClass="nf-linux-gitea"
           trigger={trigger}
           isPrFlow={isPrFlow}
           workflows={workflows}
