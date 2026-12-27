@@ -4,12 +4,12 @@ import {
   appendGitSuffix,
   getDisplayCommit,
   getDisplayRepoPath,
+  getGiteaRepoOrgName,
+  getGithubRepoOrgName,
   getRepoAuthorLink,
   getRepoCommitLink,
   getRepoCommitPathLink,
-  getRepoLink,
   getRepoOrgAndName,
-  getRepoOrgName,
   getRepoPathLink,
   getRepoPrLink,
   getRepoTreeLink,
@@ -147,16 +147,29 @@ describe("getRepoPrLink", () => {
   });
 });
 
-describe("getRepoOrgName", () => {
+describe("getGithubRepoOrgName", () => {
   it("strips GitHub prefix and .git suffix", () => {
     assert.strictEqual(
-      getRepoOrgName("https://github.com/org/repo.git"),
+      getGithubRepoOrgName("https://github.com/org/repo.git"),
       "org/repo",
     );
   });
 
   it("is idempotent on already-processed org/name", () => {
-    assert.strictEqual(getRepoOrgName("org/repo"), "org/repo");
+    assert.strictEqual(getGithubRepoOrgName("org/repo"), "org/repo");
+  });
+});
+
+describe("getGiteaRepoOrgName", () => {
+  it("strips Gitea prefix and .git suffix", () => {
+    assert.strictEqual(
+      getGiteaRepoOrgName("http://gitea.gitea:3000/org/repo.git"),
+      "org/repo",
+    );
+  });
+
+  it("is idempotent on already-processed org/name", () => {
+    assert.strictEqual(getGiteaRepoOrgName("org/repo"), "org/repo");
   });
 });
 
@@ -178,15 +191,6 @@ describe("getRepoOrgAndName", () => {
       () => getRepoOrgAndName("a/b/c"),
       GitUtilError,
       "invalid repoOrgName: a/b/c",
-    );
-  });
-});
-
-describe("getRepoLink", () => {
-  it("builds a GitHub URL from org and name", () => {
-    assert.strictEqual(
-      getRepoLink("org", "repo"),
-      "https://github.com/org/repo",
     );
   });
 });
