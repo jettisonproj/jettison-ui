@@ -70,8 +70,10 @@ function getFlowTrigger(flow: Flow): Trigger {
 /* Get whether the flow is a PR flow, based on the trigger type */
 function isPullRequestTrigger(trigger: Trigger): boolean {
   switch (trigger.triggerSource) {
+    case TriggerSources.GiteaPush:
     case TriggerSources.GitHubPush:
       return false;
+    case TriggerSources.GiteaPullRequest:
     case TriggerSources.GitHubPullRequest:
       return true;
     default:
