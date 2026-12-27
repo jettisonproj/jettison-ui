@@ -101,13 +101,15 @@ function getNodeTitleName(node: WorkflowMemoStatusNode): string {
     case TemplateNames.DockerBuildTestPublish: {
       return PUBLISH_DISPLAY_NAME;
     }
-    case TemplateNames.ArgoCD: {
+    case TemplateNames.ArgoCD:
+    case TemplateNames.ArgoCDGitHub: {
       const resourcePath = getMemoResourcePath(
         node.parameterMap,
         node.templateParameterMap,
       );
       return getDisplayRepoPath(resourcePath, resourcePath);
     }
+    case TemplateNames.CreatePR:
     case TemplateNames.GitHubCreatePR: {
       return CREATE_PR_DISPLAY_NAME;
     }

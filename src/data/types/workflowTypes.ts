@@ -163,8 +163,12 @@ const TemplateNames = {
   GitHubCheckStart: "deploy-step-github-check-start",
   DockerBuildTestPublish: "docker-build-test-publish",
   DockerBuildTest: "docker-build-test",
+  ArgoCDGitHub: "deploy-step-argocd-github",
+  // The ArgoCD template name is legacy and equivalent to ArgoCDGitHub
   ArgoCD: "deploy-step-argocd",
-  GitHubCreatePR: "deploy-step-create-pr",
+  GitHubCreatePR: "deploy-step-create-github-pr",
+  // The CreatePR template name is legacy and equivalent to GitHubCreatePR
+  CreatePR: "deploy-step-create-pr",
 } as const;
 type TemplateName = (typeof TemplateNames)[keyof typeof TemplateNames];
 const TemplateNameValues: TemplateName[] = Object.values(TemplateNames);
