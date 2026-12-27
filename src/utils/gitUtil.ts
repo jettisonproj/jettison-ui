@@ -3,7 +3,8 @@ import { flowDefaults } from "src/data/data.ts";
 const COMMIT_DISPLAY_LEN = 7;
 const BRANCH_PREFIX = "refs/heads/";
 const GIT_SUFFIX = ".git";
-const GIT_PREFIX = "https://github.com/";
+const GITEA_PREFIX = "http://gitea.gitea:3000/";
+const GITHUB_PREFIX = "https://github.com/";
 
 function appendGitSuffix(s: string): string {
   if (s.endsWith(GIT_SUFFIX)) {
@@ -19,9 +20,16 @@ function trimGitSuffix(s: string): string {
   return s;
 }
 
-function trimGitPrefix(s: string): string {
-  if (s.startsWith(GIT_PREFIX)) {
-    return s.slice(GIT_PREFIX.length);
+function trimGithubPrefix(s: string): string {
+  if (s.startsWith(GITHUB_PREFIX)) {
+    return s.slice(GITHUB_PREFIX.length);
+  }
+  return s;
+}
+
+function trimGiteaPrefix(s: string): string {
+  if (s.startsWith(GITEA_PREFIX)) {
+    return s.slice(GITEA_PREFIX.length);
   }
   return s;
 }
@@ -109,9 +117,19 @@ function getRepoPrsLink(repoUrl: string): string {
 
 /**
  * Get the repo org and repo name in format `${repoOrg}/${repoName}`
+ * Assumes repoUrl is a GitHub repo.
  */
-function getRepoOrgName(repoUrl: string): string {
-  return trimGitPrefix(trimGitSuffix(repoUrl));
+function getGithubRepoOrgName(repoUrl: string): string {
+  return trimGithubPrefix(trimGitSuffix(repoUrl));
+}
+
+/**
+ * Get the repo org and repo name in format `${repoOrg}/${repoName}`.
+ * Assumes repoUrl is a Gitea repo.
+ *
+ */
+function getGiteaRepoOrgName(repoUrl: string): string {
+  return trimGiteaPrefix(trimGitSuffix(repoUrl));
 }
 
 /**
@@ -138,10 +156,6 @@ function sortByRepoName(repoOrgNameA: string, repoOrgNameB: string): number {
   const [, repoNameA] = getRepoOrgAndName(repoOrgNameA);
   const [, repoNameB] = getRepoOrgAndName(repoOrgNameB);
   return repoNameA.localeCompare(repoNameB);
-}
-
-function getRepoLink(repoOrg: string, repoName: string): string {
-  return `${GIT_PREFIX}${repoOrg}/${repoName}`;
 }
 
 /**
@@ -181,9 +195,9 @@ export {
   getRepoAuthorLink,
   getRepoCommitLink,
   getRepoCommitPathLink,
-  getRepoLink,
   getRepoOrgAndName,
-  getRepoOrgName,
+  getGiteaRepoOrgName,
+  getGithubRepoOrgName,
   getRepoPathLink,
   getRepoPrLink,
   getRepoPrsLink,

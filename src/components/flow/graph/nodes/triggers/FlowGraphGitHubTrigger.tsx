@@ -6,10 +6,7 @@ import {
   FlowGraphNode,
   FlowGraphNodeInfo,
 } from "src/components/flow/graph/nodes/FlowGraphNode.tsx";
-import type {
-  GitHubPullRequestTrigger,
-  GitHubPushTrigger,
-} from "src/data/types/flowTypes.ts";
+import type { Trigger } from "src/data/types/flowTypes.ts";
 import type { Workflow } from "src/data/types/workflowTypes.ts";
 import {
   getTriggerDetailsLink,
@@ -20,13 +17,15 @@ import { getLastWorkflowNodeForTrigger } from "src/utils/workflowUtil.ts";
 interface FlowGraphGitHubTriggerProps {
   repoOrg: string;
   repoName: string;
-  trigger: GitHubPullRequestTrigger | GitHubPushTrigger;
+  titleIconClass: string;
+  trigger: Trigger;
   isPrFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphGitHubTrigger({
   repoOrg,
   repoName,
+  titleIconClass,
   trigger,
   isPrFlow,
   workflows,
@@ -42,7 +41,7 @@ function FlowGraphGitHubTrigger({
     <FlowGraphNode
       headerClass={styles.nodeRowHeader}
       headerLink={triggerDetailsLink}
-      titleIcon={`nf nf-fa-github ${styles.githubIcon}`}
+      titleIcon={`nf ${titleIconClass} ${styles.githubIcon}`}
       titleText={displayEvent}
     >
       <FlowGraphGitHubNode isPrFlow={isPrFlow} workflows={workflows} />
