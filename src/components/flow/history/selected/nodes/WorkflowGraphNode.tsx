@@ -60,7 +60,8 @@ function WorkflowGraphNode({
         />
       );
     }
-    case TemplateNames.ArgoCD: {
+    case TemplateNames.ArgoCD:
+    case TemplateNames.ArgoCDGitHub: {
       const resourcePath = getNodeResourcePath(
         node.inputs?.parameters,
         // WorkflowGraphNodes are memoized. It is safe to access the memo value here
@@ -75,6 +76,7 @@ function WorkflowGraphNode({
         />
       );
     }
+    case TemplateNames.CreatePR:
     case TemplateNames.GitHubCreatePR: {
       return (
         <FlowGraphNode
