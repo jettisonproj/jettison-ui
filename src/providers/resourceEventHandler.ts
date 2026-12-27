@@ -13,7 +13,8 @@ import {
   memoizeWorkflow,
 } from "src/providers/resourceEventMemo.ts";
 import { transformContainerLogLines } from "src/utils/containerLogUtil.ts";
-import { appendGitSuffix, getRepoOrgName } from "src/utils/gitUtil.ts";
+import { getRepoOrgNameForTrigger } from "src/utils/flowUtil.ts";
+import { appendGitSuffix } from "src/utils/gitUtil.ts";
 
 const DELETE_EVENT_ANNOTATION =
   "workflows.jettisonproj.io/v1alpha1/watcher-event-type";
@@ -119,8 +120,7 @@ class ResourceEventHandler {
     for (const flowEvent of this.#flowEvents) {
       memoizeFlow(flowEvent);
       const { trigger, isPrFlow } = flowEvent.memo;
-      const { repoUrl } = trigger;
-      const repoOrgName = getRepoOrgName(repoUrl);
+      const repoOrgName = getRepoOrgNameForTrigger(trigger);
       const pushPrFlows = newFlows.get(repoOrgName);
 
       if (this.#isDeleteEvent(flowEvent)) {
