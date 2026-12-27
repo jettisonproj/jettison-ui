@@ -89,6 +89,7 @@ function FlowHistoryGrid({
 function getNodeTitleName(node: WorkflowMemoStatusNode): string {
   const { template } = node;
   switch (template) {
+    case TemplateNames.GiteaStatusStart:
     case TemplateNames.GitHubCheckStart: {
       return getMemoTriggerDisplayName(
         node.parameterMap,
@@ -102,6 +103,7 @@ function getNodeTitleName(node: WorkflowMemoStatusNode): string {
       return PUBLISH_DISPLAY_NAME;
     }
     case TemplateNames.ArgoCD:
+    case TemplateNames.ArgoCDGitea:
     case TemplateNames.ArgoCDGitHub: {
       const resourcePath = getMemoResourcePath(
         node.parameterMap,
@@ -110,9 +112,11 @@ function getNodeTitleName(node: WorkflowMemoStatusNode): string {
       return getDisplayRepoPath(resourcePath, resourcePath);
     }
     case TemplateNames.CreatePR:
+    case TemplateNames.GiteaCreatePR:
     case TemplateNames.GitHubCreatePR: {
       return CREATE_PR_DISPLAY_NAME;
     }
+    case TemplateNames.GiteaStatusComplete:
     case TemplateNames.GitHubCheckComplete: {
       return EXIT_NODE_NAME;
     }
