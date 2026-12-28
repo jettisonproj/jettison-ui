@@ -94,16 +94,27 @@ function getRepoCommitPathLink(
   repoUrl: string,
   commit: string,
   path: string,
+  isGiteaFlow: boolean,
 ): string {
   repoUrl = trimGitSuffix(repoUrl);
+  if (isGiteaFlow) {
+    repoUrl = replaceGiteaPrefixWithExternal(repoUrl);
+  }
   return `${repoUrl}/blob/${commit}/${path}`;
 }
 
 /**
  * Get the link url to the commit in the repo
  */
-function getRepoCommitLink(repoUrl: string, commit: string): string {
+function getRepoCommitLink(
+  repoUrl: string,
+  commit: string,
+  isGiteaFlow: boolean,
+): string {
   repoUrl = trimGitSuffix(repoUrl);
+  if (isGiteaFlow) {
+    repoUrl = replaceGiteaPrefixWithExternal(repoUrl);
+  }
   return `${repoUrl}/commit/${commit}`;
 }
 

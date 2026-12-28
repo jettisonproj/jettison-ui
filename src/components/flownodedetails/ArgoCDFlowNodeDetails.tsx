@@ -20,6 +20,7 @@ interface ArgoCDFlowNodeDetailsProps {
   repoName: string;
   nodeName: string;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   flowNodeBaseUrl: string;
   selectedWorkflow?: string;
   stepNode: FlowNode;
@@ -31,6 +32,7 @@ function ArgoCDFlowNodeDetails({
   repoName,
   nodeName,
   isPrFlow,
+  isGiteaFlow,
   flowNodeBaseUrl,
   selectedWorkflow,
   stepNode,
@@ -65,6 +67,7 @@ function ArgoCDFlowNodeDetails({
       <h2 className={styles.deployHistorySectionTitle}>Deployment History</h2>
       <FlowNodeHistory
         isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
         flowNodeBaseUrl={flowNodeBaseUrl}
         repoOrg={repoOrg}
         workflows={sortedWorkflows}

@@ -190,12 +190,14 @@ function FlowNodeWorkflowDetails({
       })
       .sort(workflowCompareFn);
   }, [workflows, nodeName, trigger]);
+  const { isGiteaFlow } = flow.memo;
   if (trigger != null) {
     const triggerNode = getFlowTriggerNode(
       repoOrg,
       repoName,
       trigger,
       isPrFlow,
+      isGiteaFlow,
       sortedWorkflows,
     );
     return (
@@ -209,6 +211,7 @@ function FlowNodeWorkflowDetails({
         <FlowGraph flowNodes={[triggerNode]} flowEdges={[]} />
         <FlowNodeHistory
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           flowNodeBaseUrl={flowNodeBaseUrl}
           repoOrg={repoOrg}
           workflows={sortedWorkflows}
@@ -222,7 +225,6 @@ function FlowNodeWorkflowDetails({
     (step) => flowDefaultStepName(step) === nodeName,
   );
   if (step != null) {
-    const { isGiteaFlow } = flow.memo;
     const stepNode = getFlowStepNode(
       repoOrg,
       repoName,
@@ -238,6 +240,7 @@ function FlowNodeWorkflowDetails({
           repoName={repoName}
           nodeName={nodeName}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           flowNodeBaseUrl={flowNodeBaseUrl}
           selectedWorkflow={selectedWorkflow}
           stepNode={stepNode}
@@ -257,6 +260,7 @@ function FlowNodeWorkflowDetails({
         <FlowGraph flowNodes={[stepNode]} flowEdges={[]} />
         <FlowNodeHistory
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           flowNodeBaseUrl={flowNodeBaseUrl}
           repoOrg={repoOrg}
           workflows={sortedWorkflows}

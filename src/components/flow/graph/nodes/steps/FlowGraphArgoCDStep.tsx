@@ -24,6 +24,7 @@ interface FlowGraphArgoCDStepProps {
   repoName: string;
   step: ArgoCDStep;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphArgoCDStep({
@@ -31,6 +32,7 @@ function FlowGraphArgoCDStep({
   repoName,
   step,
   isPrFlow,
+  isGiteaFlow,
   workflows,
 }: FlowGraphArgoCDStepProps): JSX.Element {
   const { repoUrl, repoPath, baseRef } = step;
@@ -47,7 +49,11 @@ function FlowGraphArgoCDStep({
     >
       {workflowNode == null && <FlowGraphLoading />}
       {workflowNode != null && (
-        <FlowGraphNodeInfo isPrFlow={isPrFlow} workflowNode={workflowNode} />
+        <FlowGraphNodeInfo
+          isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
+          workflowNode={workflowNode}
+        />
       )}
       <div className={styles.nodeDivider} />
       <a

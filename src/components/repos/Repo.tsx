@@ -81,10 +81,10 @@ function Repo({
             pushFlow={pushFlow}
             pushFlowLink={pushFlowLink}
           />
-          <RepoStatusBadge workflow={pushWorkflow} />
+          <RepoStatusBadge pushFlow={pushFlow} workflow={pushWorkflow} />
         </div>
       </div>
-      <RepoMessage workflow={pushWorkflow} />
+      <RepoMessage pushFlow={pushFlow} workflow={pushWorkflow} />
       <RepoSubtitle
         workflow={pushWorkflow}
         prFlowLink={prFlowLink}
@@ -95,10 +95,14 @@ function Repo({
 }
 
 interface RepoStatusBadgeProps {
+  pushFlow: Flow | null;
   workflow: Workflow | null | undefined;
 }
-function RepoStatusBadge({ workflow }: RepoStatusBadgeProps): JSX.Element {
-  if (workflow === null) {
+function RepoStatusBadge({
+  pushFlow,
+  workflow,
+}: RepoStatusBadgeProps): JSX.Element {
+  if (pushFlow == null || workflow === null) {
     return <LoadIcon />;
   }
   if (workflow === undefined) {
@@ -109,23 +113,30 @@ function RepoStatusBadge({ workflow }: RepoStatusBadgeProps): JSX.Element {
       className={styles.repoHistoryStatusBadge}
       workflow={workflow}
       isPrFlow={false}
+      isGiteaFlow={pushFlow.memo.isGiteaFlow}
     />
   );
 }
 
 interface RepoMessageProps {
+  pushFlow: Flow | null;
   workflow: Workflow | null | undefined;
 }
-function RepoMessage({ workflow }: RepoMessageProps): JSX.Element | null {
-  if (workflow === null) {
+function RepoMessage({
+  pushFlow,
+  workflow,
+}: RepoMessageProps): JSX.Element | null {
+  if (pushFlow == null || workflow === null) {
     return <RepoMessageSkeleton />;
   }
   if (workflow === undefined) {
     return null;
   }
+
+  const { isGiteaFlow } = pushFlow.memo;
   return (
     <div className={styles.repoMessage}>
-      <FlowHistoryMessage workflow={workflow} />
+      <FlowHistoryMessage isGiteaFlow={isGiteaFlow} workflow={workflow} />
     </div>
   );
 }
