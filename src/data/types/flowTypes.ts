@@ -69,6 +69,8 @@ type Step =
   | GitHubCreatePRStep;
 
 const TriggerSources = {
+  GiteaPullRequest: "GiteaPullRequest",
+  GiteaPush: "GiteaPush",
   GitHubPullRequest: "GitHubPullRequest",
   GitHubPush: "GitHubPush",
 } as const;
@@ -77,6 +79,19 @@ type TriggerSource = (typeof TriggerSources)[keyof typeof TriggerSources];
 interface BaseTrigger {
   triggerName?: string;
   triggerSource: TriggerSource;
+}
+
+interface GiteaPullRequestTrigger extends BaseTrigger {
+  triggerSource: typeof TriggerSources.GiteaPullRequest;
+  repoUrl: string;
+  baseRef?: string;
+  pullRequestEvents?: string[];
+}
+
+interface GiteaPushTrigger extends BaseTrigger {
+  triggerSource: typeof TriggerSources.GiteaPush;
+  repoUrl: string;
+  baseRef?: string | undefined;
 }
 
 interface GitHubPullRequestTrigger extends BaseTrigger {
@@ -92,7 +107,11 @@ interface GitHubPushTrigger extends BaseTrigger {
   baseRef?: string | undefined;
 }
 
-type Trigger = GitHubPullRequestTrigger | GitHubPushTrigger;
+type Trigger =
+  | GiteaPullRequestTrigger
+  | GiteaPushTrigger
+  | GitHubPullRequestTrigger
+  | GitHubPushTrigger;
 
 interface PushPrFlows {
   pushFlow?: Flow;
@@ -104,6 +123,8 @@ export type {
   DockerBuildTestPublishStep,
   DockerBuildTestStep,
   Flow,
+  GiteaPullRequestTrigger,
+  GiteaPushTrigger,
   GitHubCreatePRStep,
   GitHubPullRequestTrigger,
   GitHubPushTrigger,
