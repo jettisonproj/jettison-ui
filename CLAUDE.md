@@ -22,6 +22,14 @@ npm test
 
 Unit tests use [Vitest](https://vitest.dev/) with `assert` (Chai-style). Test files live alongside source files as `*.test.ts`. Target pure-logic `.ts` files — avoid React components and files with WebSocket or DOM side effects. Export error classes (e.g. `InvalidNodeError`, `GitUtilError`) so tests can assert on type and message.
 
+## Build-time Configuration
+
+Defaults are in `.env`, and are inlined into the bundle by Vite. Types are declared in `src/viteEnv.d.ts`.
+
+- `VITE_WORKFLOW_UI_URL` — Base URL of the Argo Workflows UI, without a trailing slash
+
+Override locally with `.env.local` (gitignored) or an environment variable. For Docker, use `--build-arg VITE_WORKFLOW_UI_URL=https://argo.example.com`.
+
 ## Architecture
 
 **jettison-ui** is a React 18 + TypeScript SPA that visualizes CI/CD workflow execution as interactive DAG graphs. The backend pushes real-time updates via WebSocket.
