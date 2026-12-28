@@ -215,6 +215,7 @@ function FlowWorkflowsItem({
       <FlowGraph flowNodes={flowNodes} flowEdges={flowEdges} />
       <FlowHistory
         isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
         flowSteps={flow.spec.steps}
         repoOrg={repoOrg}
         workflows={sortedWorkflows}
@@ -240,6 +241,7 @@ function getFlowNodes(
     repoName,
     trigger,
     isPrFlow,
+    isGiteaFlow,
     workflows,
   );
 

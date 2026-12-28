@@ -17,6 +17,7 @@ function getFlowTriggerNode(
   repoName: string,
   trigger: Trigger,
   isPrFlow: boolean,
+  isGiteaFlow: boolean,
   workflows: Workflow[],
 ): FlowNode {
   return {
@@ -29,6 +30,7 @@ function getFlowTriggerNode(
         repoName={repoName}
         trigger={trigger}
         isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
         workflows={workflows}
       />
     ),

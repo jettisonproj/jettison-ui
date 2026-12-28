@@ -10,6 +10,7 @@ interface FlowGraphTriggerProps {
   repoName: string;
   trigger: Trigger;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphTrigger({
@@ -17,6 +18,7 @@ function FlowGraphTrigger({
   repoName,
   trigger,
   isPrFlow,
+  isGiteaFlow,
   workflows,
 }: FlowGraphTriggerProps): JSX.Element {
   switch (trigger.triggerSource) {
@@ -29,6 +31,7 @@ function FlowGraphTrigger({
           titleIconClass="nf-fa-github"
           trigger={trigger}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           workflows={workflows}
         />
       );
@@ -41,6 +44,7 @@ function FlowGraphTrigger({
           titleIconClass="nf-linux-gitea"
           trigger={trigger}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           workflows={workflows}
         />
       );

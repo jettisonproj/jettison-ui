@@ -27,6 +27,7 @@ import {
 
 interface FlowHistoryItemProps {
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   flowSteps: Step[];
   repoOrg: string;
   workflow: Workflow;
@@ -36,6 +37,7 @@ interface FlowHistoryItemProps {
 }
 function FlowHistoryItem({
   isPrFlow,
+  isGiteaFlow,
   flowSteps,
   repoOrg,
   workflow,
@@ -52,6 +54,7 @@ function FlowHistoryItem({
     <div className={historyItemClassName}>
       <FlowHistoryTitle
         isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
         workflow={workflow}
         repoOrg={repoOrg}
         isSelected={isSelected}
@@ -82,12 +85,14 @@ function FlowHistoryItem({
 
 interface FlowHistoryTitleProps {
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflow: Workflow;
   repoOrg: string;
   isSelected: boolean;
 }
 function FlowHistoryTitle({
   isPrFlow,
+  isGiteaFlow,
   workflow,
   repoOrg,
   isSelected,
@@ -97,10 +102,11 @@ function FlowHistoryTitle({
       <div className={styles.historyTitleHeading}>
         <FlowHistoryStatusBadge
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           workflow={workflow}
           className={styles.historyItemBadge}
         />
-        <FlowHistoryMessage workflow={workflow} />
+        <FlowHistoryMessage isGiteaFlow={isGiteaFlow} workflow={workflow} />
       </div>
       <FlowHistoryMenu
         workflow={workflow}
@@ -112,9 +118,11 @@ function FlowHistoryTitle({
 }
 
 interface FlowHistoryMessageProps {
+  isGiteaFlow: boolean;
   workflow: Workflow;
 }
 function FlowHistoryMessage({
+  isGiteaFlow,
   workflow,
 }: FlowHistoryMessageProps): JSX.Element {
   const { parameterMap } = workflow.memo;
@@ -124,7 +132,12 @@ function FlowHistoryMessage({
   const title = getWorkflowRevisionTitle(parameterMap);
 
   return (
-    <CommitMessage commitLink={commitLink} title={title} repoUrl={repoUrl} />
+    <CommitMessage
+      isGiteaFlow={isGiteaFlow}
+      commitLink={commitLink}
+      title={title}
+      repoUrl={repoUrl}
+    />
   );
 }
 

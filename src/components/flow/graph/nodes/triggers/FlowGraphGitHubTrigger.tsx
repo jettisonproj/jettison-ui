@@ -20,6 +20,7 @@ interface FlowGraphGitHubTriggerProps {
   titleIconClass: string;
   trigger: Trigger;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphGitHubTrigger({
@@ -28,6 +29,7 @@ function FlowGraphGitHubTrigger({
   titleIconClass,
   trigger,
   isPrFlow,
+  isGiteaFlow,
   workflows,
 }: FlowGraphGitHubTriggerProps): JSX.Element {
   const displayEvent = getTriggerDisplayName(isPrFlow);
@@ -44,24 +46,36 @@ function FlowGraphGitHubTrigger({
       titleIcon={`nf ${titleIconClass} ${styles.githubIcon}`}
       titleText={displayEvent}
     >
-      <FlowGraphGitHubNode isPrFlow={isPrFlow} workflows={workflows} />
+      <FlowGraphGitHubNode
+        isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
+        workflows={workflows}
+      />
     </FlowGraphNode>
   );
 }
 
 interface FlowGraphGitHubNodeProps {
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphGitHubNode({
   isPrFlow,
+  isGiteaFlow,
   workflows,
 }: FlowGraphGitHubNodeProps): JSX.Element {
   const workflowNode = getLastWorkflowNodeForTrigger(workflows);
   if (workflowNode == null) {
     return <FlowGraphLoading />;
   }
-  return <FlowGraphNodeInfo isPrFlow={isPrFlow} workflowNode={workflowNode} />;
+  return (
+    <FlowGraphNodeInfo
+      isPrFlow={isPrFlow}
+      isGiteaFlow={isGiteaFlow}
+      workflowNode={workflowNode}
+    />
+  );
 }
 
 export { FlowGraphGitHubTrigger };
