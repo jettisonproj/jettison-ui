@@ -11,7 +11,7 @@ import { FlowWebSocketContext } from "src/providers/contexts.ts";
 import { FlowMessageTypes } from "src/providers/flowWebSocket.ts";
 import { getRepoCommitLink, getRepoPathLink } from "src/utils/gitUtil.ts";
 
-const ARGOCD_UI_URL = "https://argocd.osoriano.com";
+const ARGOCD_UI_URL = import.meta.env.VITE_ARGOCD_UI_URL;
 
 const FLOW_NODE_DETAILS_NAV_HEADER_POPOVER_ID =
   "flowNodeDetailsNavHeaderPopoverId";

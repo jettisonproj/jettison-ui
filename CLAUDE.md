@@ -27,8 +27,9 @@ Unit tests use [Vitest](https://vitest.dev/) with `assert` (Chai-style). Test fi
 Defaults are in `.env`, and are inlined into the bundle by Vite. Types are declared in `src/viteEnv.d.ts`.
 
 - `VITE_WORKFLOW_UI_URL` — Base URL of the Argo Workflows UI, without a trailing slash
+- `VITE_ARGOCD_UI_URL` — Base URL of the Argo CD UI, without a trailing slash
 
-Override locally with `.env.local` (gitignored) or an environment variable. For Docker, use `--build-arg VITE_WORKFLOW_UI_URL=https://argo.example.com`.
+Override locally with `.env.local` (gitignored) or an environment variable. For Docker, use `--build-arg`, e.g. `--build-arg VITE_WORKFLOW_UI_URL=https://argo.example.com`. Each variable needs a matching `ARG` in the `Dockerfile`.
 
 ## Architecture
 
@@ -77,14 +78,14 @@ React Router v7. Key routes defined in `src/routes.ts`:
 
 ### Important Source Files
 
-| File                                            | Role                                                                      |
-| ----------------------------------------------- | ------------------------------------------------------------------------- |
-| `src/main.tsx`                                  | React root, router setup, provider wrapping                               |
-| `src/providers/Provider.tsx`                    | All context definitions and WebSocket message dispatch                    |
-| `src/providers/resourceEventHandler.ts`         | Parses WebSocket messages, merges into state                              |
-| `src/components/flow/Flow.tsx`                  | Main flow page orchestrating graph + history                              |
-| `src/components/flow/graph/graph/FlowGraph.tsx` | Dagre SVG graph rendering                                                 |
-| `src/localState.ts`                             | localStorage wrapper for UI preferences (timestamp display, recent repos) |
+| File                                      | Role                                                                      |
+| ----------------------------------------- | ------------------------------------------------------------------------- |
+| `src/main.tsx`                            | React root, router setup, provider wrapping                               |
+| `src/providers/Provider.tsx`              | All context definitions and WebSocket message dispatch                    |
+| `src/providers/resourceEventHandler.ts`   | Parses WebSocket messages, merges into state                              |
+| `src/components/flow/Flow.tsx`            | Main flow page orchestrating graph + history                              |
+| `src/components/flow/graph/FlowGraph.tsx` | Dagre SVG graph rendering                                                 |
+| `src/localState.ts`                       | localStorage wrapper for UI preferences (timestamp display, recent repos) |
 
 ### Deployment
 
