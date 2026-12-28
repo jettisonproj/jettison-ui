@@ -28,6 +28,7 @@ Defaults are in `.env`, and are inlined into the bundle by Vite. Types are decla
 
 - `VITE_WORKFLOW_UI_URL` — Base URL of the Argo Workflows UI, without a trailing slash
 - `VITE_ARGOCD_UI_URL` — Base URL of the Argo CD UI, without a trailing slash
+- `VITE_FLOW_DEFINITION_UI_URL` — Base URL of the Flow definition links (`${repoOrg}/${flowName}.yaml`), without a trailing slash
 
 Override locally with `.env.local` (gitignored) or an environment variable. For Docker, use `--build-arg`, e.g. `--build-arg VITE_WORKFLOW_UI_URL=https://argo.example.com`. Each variable needs a matching `ARG` in the `Dockerfile`.
 

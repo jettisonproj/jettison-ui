@@ -2,6 +2,8 @@ import type { JSX } from "react";
 
 import styles from "src/components/header/NavMenu.module.css";
 
+const FLOW_DEFINITION_UI_URL = import.meta.env.VITE_FLOW_DEFINITION_UI_URL;
+
 const FLOW_NAV_HEADER_POPOVER_ID = "flowNavHeaderPopoverId";
 
 interface FlowNavMenuProps {
@@ -37,7 +39,7 @@ function FlowNavMenu({
         <div className={styles.navMenuItems}>
           <a
             className={styles.navMenuItem}
-            href={`https://github.com/osoriano/devcluster/blob/-/flows/${repoOrg}/${flowName}.yaml`}
+            href={`${FLOW_DEFINITION_UI_URL}/${repoOrg}/${flowName}.yaml`}
             target="_blank"
             rel="noreferrer"
           >
