@@ -9,11 +9,13 @@ import {
 import { getRepoPrLink } from "src/utils/gitUtil.ts";
 
 interface CommitMessageProps {
+  isGiteaFlow: boolean;
   commitLink: string;
   title: string;
   repoUrl: string;
 }
 function CommitMessage({
+  isGiteaFlow,
   commitLink,
   title,
   repoUrl,
@@ -21,6 +23,7 @@ function CommitMessage({
   return getTitleParts(title).map((titlePart, i) => (
     <CommitMessagePart
       key={i}
+      isGiteaFlow={isGiteaFlow}
       repoUrl={repoUrl}
       titlePart={titlePart}
       commitLink={commitLink}
@@ -29,11 +32,13 @@ function CommitMessage({
 }
 
 interface CommitMessagePartProps {
+  isGiteaFlow: boolean;
   repoUrl: string;
   titlePart: TitlePart;
   commitLink: string;
 }
 function CommitMessagePart({
+  isGiteaFlow,
   repoUrl,
   titlePart,
   commitLink,
@@ -42,7 +47,7 @@ function CommitMessagePart({
   switch (titlePartType) {
     case TitlePartTypes.prText: {
       const prNumber = titlePartText.substring(1);
-      const prLink = getRepoPrLink(repoUrl, prNumber);
+      const prLink = getRepoPrLink(repoUrl, prNumber, isGiteaFlow);
       return (
         <a
           href={prLink}

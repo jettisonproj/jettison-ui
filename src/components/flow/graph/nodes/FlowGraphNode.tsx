@@ -61,10 +61,12 @@ function FlowGraphNode({
 
 interface FlowGraphNodeInfoProps {
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflowNode: WorkflowNode;
 }
 function FlowGraphNodeInfo({
   isPrFlow,
+  isGiteaFlow,
   workflowNode,
 }: FlowGraphNodeInfoProps): JSX.Element {
   const { workflow, node } = workflowNode;
@@ -86,6 +88,7 @@ function FlowGraphNodeInfo({
     <>
       <div className={styles.nodeRowBlock}>
         <CommitMessage
+          isGiteaFlow={isGiteaFlow}
           commitLink={commitLink}
           title={commitText}
           repoUrl={repoUrl}
@@ -120,6 +123,7 @@ function FlowGraphNodeInfo({
               href={getRepoPrLink(
                 repoUrl,
                 getWorkflowRevisionNumber(parameterMap),
+                isGiteaFlow,
               )}
               target="_blank"
               rel="noreferrer"

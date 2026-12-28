@@ -32,6 +32,7 @@ function FlowGraphStep({
           repoName={repoName}
           step={step}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           workflows={workflows}
         />
       );
@@ -42,6 +43,7 @@ function FlowGraphStep({
           repoName={repoName}
           step={step}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           workflows={workflows}
         />
       );

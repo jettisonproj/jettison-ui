@@ -29,6 +29,7 @@ interface FlowGraphGitHubCreatePRStepProps {
   repoName: string;
   step: GitHubCreatePRStep;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphGitHubCreatePRStep({
@@ -36,6 +37,7 @@ function FlowGraphGitHubCreatePRStep({
   repoName,
   step,
   isPrFlow,
+  isGiteaFlow,
   workflows,
 }: FlowGraphGitHubCreatePRStepProps): JSX.Element {
   const stepDetailsLink = getStepDetailsLink(repoOrg, repoName, isPrFlow, step);
@@ -50,6 +52,7 @@ function FlowGraphGitHubCreatePRStep({
       <FlowGraphGitHubCreatePRNode
         step={step}
         isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
         workflows={workflows}
       />
     </FlowGraphNode>
@@ -59,11 +62,13 @@ function FlowGraphGitHubCreatePRStep({
 interface FlowGraphGitHubCreatePRNodeProps {
   step: GitHubCreatePRStep;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphGitHubCreatePRNode({
   step,
   isPrFlow,
+  isGiteaFlow,
   workflows,
 }: FlowGraphGitHubCreatePRNodeProps): JSX.Element {
   const workflowNode = getLastWorkflowNodeForStep(step, workflows);
@@ -85,16 +90,20 @@ function FlowGraphGitHubCreatePRNode({
   let targetPrLink;
   let targetPrDisplayName;
   if (targetPrNumber == null || targetPrNumber === "0") {
-    targetPrLink = getRepoPrsLink(targetRepo);
+    targetPrLink = getRepoPrsLink(targetRepo, isGiteaFlow);
     targetPrDisplayName = `${targetRepoName}#pulls`;
   } else {
-    targetPrLink = getRepoPrLink(targetRepo, targetPrNumber);
+    targetPrLink = getRepoPrLink(targetRepo, targetPrNumber, isGiteaFlow);
     targetPrDisplayName = `${targetRepoName}#${targetPrNumber}`;
   }
 
   return (
     <>
-      <FlowGraphNodeInfo isPrFlow={isPrFlow} workflowNode={workflowNode} />
+      <FlowGraphNodeInfo
+        isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
+        workflowNode={workflowNode}
+      />
       <div className={styles.nodeDivider} />
       <a
         className={styles.nodeRowLink}

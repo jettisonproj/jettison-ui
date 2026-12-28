@@ -5,6 +5,7 @@ import type { Workflow } from "src/data/types/workflowTypes.ts";
 
 interface FlowHistoryProps {
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   flowSteps: Step[];
   repoOrg: string;
   workflows: Workflow[];
@@ -14,6 +15,7 @@ interface FlowHistoryProps {
 }
 function FlowHistory({
   isPrFlow,
+  isGiteaFlow,
   flowSteps,
   repoOrg,
   workflows,
@@ -29,6 +31,7 @@ function FlowHistory({
     <FlowHistoryItem
       key={workflow.metadata.name}
       isPrFlow={isPrFlow}
+      isGiteaFlow={isGiteaFlow}
       flowSteps={flowSteps}
       repoOrg={repoOrg}
       workflow={workflow}
