@@ -161,6 +161,7 @@ function FlowItem({
         repoOrg={repoOrg}
         repoName={repoName}
         flow={flow}
+        isPrFlow={isPrFlow}
         workflows={workflows}
         flowBaseUrl={flowBaseUrl}
         selectedWorkflow={selectedWorkflow}
@@ -174,6 +175,7 @@ interface FlowWorkflowsItemProps {
   repoOrg: string;
   repoName: string;
   flow: FlowType;
+  isPrFlow: boolean;
   workflows: Map<string, Workflow> | undefined;
   flowBaseUrl: string;
   selectedWorkflow?: string;
@@ -183,6 +185,7 @@ function FlowWorkflowsItem({
   repoOrg,
   repoName,
   flow,
+  isPrFlow,
   workflows,
   flowBaseUrl,
   selectedWorkflow,
@@ -195,13 +198,14 @@ function FlowWorkflowsItem({
     return Array.from(workflows.values()).sort(workflowCompareFn);
   }, [workflows]);
 
-  const { trigger, isPrFlow } = flow.memo;
+  const { trigger, isGiteaFlow } = flow.memo;
   const flowNodes = getFlowNodes(
     repoOrg,
     repoName,
     flow,
     trigger,
     isPrFlow,
+    isGiteaFlow,
     sortedWorkflows,
   );
   const flowEdges = getFlowEdges(flow, trigger);
@@ -228,6 +232,7 @@ function getFlowNodes(
   flow: FlowType,
   trigger: Trigger,
   isPrFlow: boolean,
+  isGiteaFlow: boolean,
   workflows: Workflow[],
 ): FlowNode[] {
   const triggerNode = getFlowTriggerNode(
@@ -240,7 +245,7 @@ function getFlowNodes(
 
   const { steps } = flow.spec;
   const stepNodes = steps.map((step) =>
-    getFlowStepNode(repoOrg, repoName, step, isPrFlow, workflows),
+    getFlowStepNode(repoOrg, repoName, step, isPrFlow, isGiteaFlow, workflows),
   );
 
   return [triggerNode].concat(stepNodes);

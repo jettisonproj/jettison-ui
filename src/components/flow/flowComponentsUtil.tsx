@@ -56,6 +56,7 @@ function getFlowStepNode(
   repoName: string,
   step: Step,
   isPrFlow: boolean,
+  isGiteaFlow: boolean,
   workflows: Workflow[],
 ): FlowNode {
   /* The default dimentions */
@@ -72,6 +73,7 @@ function getFlowStepNode(
         repoName={repoName}
         step={step}
         isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
         workflows={workflows}
       />
     ),

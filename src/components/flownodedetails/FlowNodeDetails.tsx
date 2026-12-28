@@ -195,7 +195,7 @@ function FlowNodeWorkflowDetails({
       repoOrg,
       repoName,
       trigger,
-      flow.memo.isPrFlow,
+      isPrFlow,
       sortedWorkflows,
     );
     return (
@@ -222,12 +222,13 @@ function FlowNodeWorkflowDetails({
     (step) => flowDefaultStepName(step) === nodeName,
   );
   if (step != null) {
-    const { isPrFlow } = flow.memo;
+    const { isGiteaFlow } = flow.memo;
     const stepNode = getFlowStepNode(
       repoOrg,
       repoName,
       step,
       isPrFlow,
+      isGiteaFlow,
       sortedWorkflows,
     );
     if (step.stepSource === StepSources.ArgoCD) {
