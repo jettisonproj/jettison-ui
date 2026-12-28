@@ -27,7 +27,8 @@ const NODE_PARAM_TARGET_REPO_SHORT_NAME = "target-repo-short-name";
 const NODE_OUTPUT_CREATED_PR_NUMBER = "jettison-created-pr-number";
 const NODE_OUTPUT_DEPLOY_STEP_SKIPPED = "jettison-deploy-step-status";
 
-const WORKFLOW_UI_URL = "https://argo.osoriano.com";
+const WORKFLOW_UI_URL = import.meta.env.VITE_WORKFLOW_UI_URL;
+
 const ARTIFACT_UI_URL =
   "https://us-west-1.console.aws.amazon.com/s3/object/argo.osoriano.com?region=us-west-1";
 const LOG_ARCHIVE_UI_URL =

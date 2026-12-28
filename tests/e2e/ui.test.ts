@@ -6,7 +6,7 @@ const YAML_URL_RE = new RegExp(
   `/api/v1/namespaces/${REPO_ORG}/workflows/${REPO_NAME}-`,
 );
 const WORKFLOW_UI_URL_RE = new RegExp(
-  `https://argo\\.osoriano\\.com/workflows/${REPO_ORG}/${REPO_NAME}-`,
+  `^https?://.+/workflows/${REPO_ORG}/${REPO_NAME}-`,
 );
 const PR_FLOW_RE = /PR Flow/;
 const VIEW_YAML_RE = /View Workflow YAML$/;

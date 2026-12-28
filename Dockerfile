@@ -18,6 +18,7 @@ RUN --mount=type=cache,target=/root/.npm \
 
 # Build the production assets
 COPY \
+  .env \
   .gitignore \
   eslint.config.js \
   index.html \
@@ -36,6 +37,8 @@ COPY \
 COPY public ./public
 COPY rootfs ./rootfs
 COPY src ./src
+
+ARG VITE_WORKFLOW_UI_URL
 
 RUN npm run build
 
