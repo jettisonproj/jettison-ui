@@ -4,6 +4,7 @@ const COMMIT_DISPLAY_LEN = 7;
 const BRANCH_PREFIX = "refs/heads/";
 const GIT_SUFFIX = ".git";
 const GITEA_PREFIX = "http://gitea.gitea:3000/";
+const EXTERNAL_GITEA_PREFIX = "http://gitea.localhost/";
 const GITHUB_PREFIX = "https://github.com/";
 
 function appendGitSuffix(s: string): string {
@@ -30,6 +31,13 @@ function trimGithubPrefix(s: string): string {
 function trimGiteaPrefix(s: string): string {
   if (s.startsWith(GITEA_PREFIX)) {
     return s.slice(GITEA_PREFIX.length);
+  }
+  return s;
+}
+
+function replaceGiteaPrefixWithExternal(s: string): string {
+  if (s.startsWith(GITEA_PREFIX)) {
+    return s.replace(GITEA_PREFIX, EXTERNAL_GITEA_PREFIX);
   }
   return s;
 }
@@ -102,16 +110,27 @@ function getRepoCommitLink(repoUrl: string, commit: string): string {
 /**
  * Get the link url to the PR in the repo
  */
-function getRepoPrLink(repoUrl: string, prNumber: string): string {
+function getRepoPrLink(
+  repoUrl: string,
+  prNumber: string,
+  isGiteaFlow: boolean,
+): string {
   repoUrl = trimGitSuffix(repoUrl);
+  if (isGiteaFlow) {
+    repoUrl = replaceGiteaPrefixWithExternal(repoUrl);
+    return `${repoUrl}/pulls/${prNumber}`;
+  }
   return `${repoUrl}/pull/${prNumber}`;
 }
 
 /**
  * Get the link url to the PRs in the repo
  */
-function getRepoPrsLink(repoUrl: string): string {
+function getRepoPrsLink(repoUrl: string, isGiteaFlow: boolean): string {
   repoUrl = trimGitSuffix(repoUrl);
+  if (isGiteaFlow) {
+    repoUrl = replaceGiteaPrefixWithExternal(repoUrl);
+  }
   return `${repoUrl}/pulls`;
 }
 
