@@ -159,13 +159,17 @@ type NodeType = (typeof NodeTypes)[keyof typeof NodeTypes];
 // Ensure longer strings come first since template overrides can append to this name
 // See https://github.com/jettisonproj/jettison-controller/blob/main/internal/controller/sensorbuilder/sensor_trigger_tasks.go
 const TemplateNames = {
-  GitHubCheckComplete: "deploy-step-github-check-complete",
   GitHubCheckStart: "deploy-step-github-check-start",
+  GitHubCheckComplete: "deploy-step-github-check-complete",
+  GiteaStatusStart: "deploy-step-gitea-status-start",
+  GiteaStatusComplete: "deploy-step-gitea-status-complete",
   DockerBuildTestPublish: "docker-build-test-publish",
   DockerBuildTest: "docker-build-test",
+  ArgoCDGitea: "deploy-step-argocd-gitea",
   ArgoCDGitHub: "deploy-step-argocd-github",
   // The ArgoCD template name is legacy and equivalent to ArgoCDGitHub
   ArgoCD: "deploy-step-argocd",
+  GiteaCreatePR: "deploy-step-create-gitea-pr",
   GitHubCreatePR: "deploy-step-create-github-pr",
   // The CreatePR template name is legacy and equivalent to GitHubCreatePR
   CreatePR: "deploy-step-create-pr",

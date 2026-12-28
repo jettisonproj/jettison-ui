@@ -25,6 +25,21 @@ function WorkflowGraphNode({
     ? styles.nodeRowHeaderSelected
     : styles.nodeRowHeaderOnly;
   switch (template) {
+    case TemplateNames.GiteaStatusStart: {
+      const triggerDisplayName = getNodeTriggerDisplayName(
+        node.inputs?.parameters,
+        // WorkflowGraphNodes are memoized. It is safe to access the memo value here
+        node.memo.templateParameterMap,
+      );
+      return (
+        <FlowGraphNode
+          headerClass={className}
+          headerLink={`${workflowBaseUrl}?node=${node.displayName}`}
+          titleIcon={`nf nf-linux-gitea ${styles.githubIcon}`}
+          titleText={triggerDisplayName}
+        />
+      );
+    }
     case TemplateNames.GitHubCheckStart: {
       const triggerDisplayName = getNodeTriggerDisplayName(
         node.inputs?.parameters,
@@ -61,6 +76,7 @@ function WorkflowGraphNode({
       );
     }
     case TemplateNames.ArgoCD:
+    case TemplateNames.ArgoCDGitea:
     case TemplateNames.ArgoCDGitHub: {
       const resourcePath = getNodeResourcePath(
         node.inputs?.parameters,
@@ -77,6 +93,7 @@ function WorkflowGraphNode({
       );
     }
     case TemplateNames.CreatePR:
+    case TemplateNames.GiteaCreatePR:
     case TemplateNames.GitHubCreatePR: {
       return (
         <FlowGraphNode
@@ -87,6 +104,7 @@ function WorkflowGraphNode({
         />
       );
     }
+    case TemplateNames.GiteaStatusComplete:
     case TemplateNames.GitHubCheckComplete: {
       throw new WorkflowGraphNodeError(
         `invalid template to render: ${TemplateNames.GitHubCheckComplete}`,
