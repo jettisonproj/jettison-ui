@@ -118,23 +118,47 @@ describe("getRepoAuthorLink", () => {
 });
 
 describe("getRepoCommitLink", () => {
-  it("builds commit link and trims .git suffix", () => {
+  it("builds GitHub commit link and trims .git suffix", () => {
     assert.strictEqual(
-      getRepoCommitLink("https://github.com/org/repo.git", "abc1234"),
+      getRepoCommitLink("https://github.com/org/repo.git", "abc1234", false),
       "https://github.com/org/repo/commit/abc1234",
+    );
+  });
+
+  it("builds Gitea commit link and trims .git suffix", () => {
+    assert.strictEqual(
+      getRepoCommitLink(
+        "http://gitea.gitea:3000/org/repo.git",
+        "abc1234",
+        true,
+      ),
+      "http://gitea.localhost/org/repo/commit/abc1234",
     );
   });
 });
 
 describe("getRepoCommitPathLink", () => {
-  it("builds blob link for a path at a commit", () => {
+  it("builds GitHub blob link for a path at a commit", () => {
     assert.strictEqual(
       getRepoCommitPathLink(
         "https://github.com/org/repo.git",
         "abc1234",
         "src/index.ts",
+        false,
       ),
       "https://github.com/org/repo/blob/abc1234/src/index.ts",
+    );
+  });
+
+  it("builds Gitea blob link for a path at a commit", () => {
+    assert.strictEqual(
+      getRepoCommitPathLink(
+        "http://gitea.gitea:3000/org/repo.git",
+        "abc1234",
+        "src/index.ts",
+        true,
+      ),
+      "http://gitea.localhost/org/repo/blob/abc1234/src/index.ts",
     );
   });
 });
