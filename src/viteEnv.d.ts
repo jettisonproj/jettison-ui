@@ -4,6 +4,7 @@ interface ViteTypeOptions {
 
 interface ImportMetaEnv {
   readonly VITE_WORKFLOW_UI_URL: string;
+  readonly VITE_ARGOCD_UI_URL: string;
 }
 
 interface ImportMeta {

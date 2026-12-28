@@ -39,6 +39,7 @@ COPY rootfs ./rootfs
 COPY src ./src
 
 ARG VITE_WORKFLOW_UI_URL
+ARG VITE_ARGOCD_UI_URL
 
 RUN npm run build
 
