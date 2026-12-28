@@ -7,7 +7,11 @@ import type {
 } from "src/data/types/workflowTypes.ts";
 import { TemplateNameValues } from "src/data/types/workflowTypes.ts";
 import { formatDurationFromMs } from "src/utils/dateUtil.ts";
-import { getFlowTrigger, isPullRequestTrigger } from "src/utils/flowUtil.ts";
+import {
+  getFlowTrigger,
+  isGiteaTrigger,
+  isPullRequestTrigger,
+} from "src/utils/flowUtil.ts";
 import {
   EXIT_NODE_NAME,
   EXIT_NODE_SUFFIX,
@@ -19,8 +23,9 @@ import {
 function memoizeFlow(flow: Flow): void {
   const trigger = getFlowTrigger(flow);
   const isPrFlow = isPullRequestTrigger(trigger);
+  const isGiteaFlow = isGiteaTrigger(trigger);
 
-  flow.memo = { trigger, isPrFlow };
+  flow.memo = { trigger, isPrFlow, isGiteaFlow };
 }
 
 function memoizeWorkflow(workflow: Workflow): void {
