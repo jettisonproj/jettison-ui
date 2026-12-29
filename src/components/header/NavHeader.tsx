@@ -98,6 +98,7 @@ interface FlowNodeDetailsNavHeaderProps {
   argoCdStep?: ArgoCDStep;
   application?: Application | undefined;
   rolloutResource?: ApplicationStatusResource | null;
+  isGiteaFlow?: boolean;
 }
 function FlowNodeDetailsNavHeader({
   repoOrg,
@@ -107,6 +108,7 @@ function FlowNodeDetailsNavHeader({
   argoCdStep,
   application,
   rolloutResource,
+  isGiteaFlow,
 }: FlowNodeDetailsNavHeaderProps): JSX.Element {
   const triggerRoute = getTriggerRoute(isPrFlow);
   return (
@@ -128,6 +130,7 @@ function FlowNodeDetailsNavHeader({
         </Link>
         <span className={styles.componentSeparator}>⧸</span>
         <FlowNodeDetailsNavMenu
+          isGiteaFlow={isGiteaFlow}
           nodeName={nodeName}
           argoCdStep={argoCdStep}
           application={application}

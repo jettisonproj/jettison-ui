@@ -206,6 +206,7 @@ function FlowNodeWorkflowDetails({
           repoOrg={repoOrg}
           repoName={repoName}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           nodeName={nodeName}
         />
         <FlowGraph flowNodes={[triggerNode]} flowEdges={[]} />
@@ -255,6 +256,7 @@ function FlowNodeWorkflowDetails({
           repoOrg={repoOrg}
           repoName={repoName}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           nodeName={nodeName}
         />
         <FlowGraph flowNodes={[stepNode]} flowEdges={[]} />
@@ -277,6 +279,7 @@ function FlowNodeWorkflowDetails({
         repoOrg={repoOrg}
         repoName={repoName}
         isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
         nodeName={nodeName}
       />
       <p>

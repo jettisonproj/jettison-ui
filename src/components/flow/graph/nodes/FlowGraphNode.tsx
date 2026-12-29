@@ -79,7 +79,7 @@ function FlowGraphNodeInfo({
   const branchRef = getWorkflowRevisionRef(parameterMap);
 
   const displayCommit = getDisplayCommit(commitSha);
-  const commitLink = getRepoCommitLink(repoUrl, commitSha);
+  const commitLink = getRepoCommitLink(repoUrl, commitSha, isGiteaFlow);
   const branch = trimBranchPrefix(branchRef);
   const authorLink = getRepoAuthorLink(repoUrl, branch, commitAuthor);
   const branchLink = getRepoTreeLink(repoUrl, branch);

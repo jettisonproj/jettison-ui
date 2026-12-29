@@ -100,7 +100,7 @@ function getStatusLinkData(
 
   const commit = getWorkflowRevision(parameterMap);
   const displayCommit = getDisplayCommit(commit);
-  const commitLink = getRepoCommitLink(repoUrl, commit);
+  const commitLink = getRepoCommitLink(repoUrl, commit, isGiteaFlow);
 
   return {
     title: displayCommit,
