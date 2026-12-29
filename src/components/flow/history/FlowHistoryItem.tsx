@@ -206,7 +206,7 @@ function FlowHistorySubtitle({
       <FlowHistoryAuthor isGiteaFlow={isGiteaFlow} workflow={workflow} />
       <FlowHistoryTimestamp workflow={workflow} />
       <FlowHistoryDuration workflow={workflow} />
-      <FlowHistoryBranch workflow={workflow} />
+      <FlowHistoryBranch isGiteaFlow={isGiteaFlow} workflow={workflow} />
     </div>
   );
 }
@@ -283,12 +283,15 @@ function FlowHistoryDurationText({
   return "-";
 }
 
-function FlowHistoryBranch({ workflow }: FlowHistoryFieldProps): JSX.Element {
+function FlowHistoryBranch({
+  isGiteaFlow,
+  workflow,
+}: FlowHistorySubtitleProps): JSX.Element {
   const { parameterMap } = workflow.memo;
   const revisionRef = getWorkflowRevisionRef(parameterMap);
   const branch = trimBranchPrefix(revisionRef);
   const repoUrl = getWorkflowRepo(parameterMap);
-  const branchLink = getRepoTreeLink(repoUrl, branch);
+  const branchLink = getRepoTreeLink(repoUrl, isGiteaFlow, branch);
   return (
     <a
       href={branchLink}

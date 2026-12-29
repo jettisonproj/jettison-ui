@@ -87,7 +87,7 @@ function FlowGraphNodeInfo({
     commitAuthor,
     isGiteaFlow,
   );
-  const branchLink = getRepoTreeLink(repoUrl, branch);
+  const branchLink = getRepoTreeLink(repoUrl, isGiteaFlow, branch);
 
   return (
     <>
