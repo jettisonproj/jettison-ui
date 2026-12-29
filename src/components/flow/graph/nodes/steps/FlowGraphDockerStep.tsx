@@ -30,6 +30,7 @@ interface FlowGraphDockerStepProps {
   repoName: string;
   step: DockerBuildTestStep | DockerBuildTestPublishStep;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphDockerStep({
@@ -37,6 +38,7 @@ function FlowGraphDockerStep({
   repoName,
   step,
   isPrFlow,
+  isGiteaFlow,
   workflows,
 }: FlowGraphDockerStepProps): JSX.Element {
   const displayEvent = getDisplayEvent(step);
@@ -52,6 +54,7 @@ function FlowGraphDockerStep({
       <FlowGraphDockerNode
         step={step}
         isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
         workflows={workflows}
       />
     </FlowGraphNode>
@@ -61,11 +64,13 @@ function FlowGraphDockerStep({
 interface FlowGraphDockerNodeProps {
   step: DockerBuildTestStep | DockerBuildTestPublishStep;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphDockerNode({
   step,
   isPrFlow,
+  isGiteaFlow,
   workflows,
 }: FlowGraphDockerNodeProps): JSX.Element {
   const workflowNode = getLastWorkflowNodeForStep(step, workflows);
@@ -85,7 +90,11 @@ function FlowGraphDockerNode({
   const repoLink = getRepoCommitPathLink(repoUrl, commitSha, dockerfilePath);
   return (
     <>
-      <FlowGraphNodeInfo isPrFlow={isPrFlow} workflowNode={workflowNode} />
+      <FlowGraphNodeInfo
+        isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
+        workflowNode={workflowNode}
+      />
       <div className={styles.nodeDivider} />
       <a
         className={styles.nodeRowLink}

@@ -17,15 +17,21 @@ import {
 
 interface FlowHistoryStatusBadgeProps {
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflow: Workflow;
   className: string;
 }
 function FlowHistoryStatusBadge({
   isPrFlow,
+  isGiteaFlow,
   workflow,
   className,
 }: FlowHistoryStatusBadgeProps): JSX.Element {
-  const { title, href, textClassName } = getStatusLinkData(isPrFlow, workflow);
+  const { title, href, textClassName } = getStatusLinkData(
+    isPrFlow,
+    isGiteaFlow,
+    workflow,
+  );
   return (
     <a
       className={`${styles.historyStatusBadge} ${className}`}
@@ -75,6 +81,7 @@ interface StatusLinkData {
 }
 function getStatusLinkData(
   isPrFlow: boolean,
+  isGiteaFlow: boolean,
   workflow: Workflow,
 ): StatusLinkData {
   const { parameterMap } = workflow.memo;
@@ -82,7 +89,7 @@ function getStatusLinkData(
   const repoUrl = getWorkflowRepo(parameterMap);
   if (isPrFlow) {
     const prNumber = getWorkflowRevisionNumber(parameterMap);
-    const prLink = getRepoPrLink(repoUrl, prNumber);
+    const prLink = getRepoPrLink(repoUrl, prNumber, isGiteaFlow);
 
     return {
       title: `#${prNumber}`,

@@ -90,6 +90,25 @@ function isPullRequestTrigger(trigger: Trigger): boolean {
   }
 }
 
+/* Get whether the flow is a Gitea flow, based on the trigger type */
+function isGiteaTrigger(trigger: Trigger): boolean {
+  switch (trigger.triggerSource) {
+    case TriggerSources.GiteaPullRequest:
+    case TriggerSources.GiteaPush:
+      return true;
+    case TriggerSources.GitHubPush:
+    case TriggerSources.GitHubPullRequest:
+      return false;
+    default:
+      trigger satisfies never;
+      console.log("unknown trigger when checking for Gitea trigger");
+      console.log(trigger);
+      throw new FlowUtilError(
+        "invalid trigger when checking for Gitea trigger",
+      );
+  }
+}
+
 function getPushPrFlows(
   flows: Map<string, PushPrFlows> | null,
   repoOrgName: string,
@@ -186,6 +205,7 @@ export {
   getStepDetailsLink,
   getTriggerDetailsLink,
   getTriggerDisplayName,
+  isGiteaTrigger,
   isPullRequestTrigger,
   PR_DISPLAY_NAME,
   PUBLISH_DISPLAY_NAME,

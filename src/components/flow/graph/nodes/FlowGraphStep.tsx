@@ -12,6 +12,7 @@ interface FlowGraphStepProps {
   repoName: string;
   step: Step;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
   workflows: Workflow[];
 }
 function FlowGraphStep({
@@ -19,6 +20,7 @@ function FlowGraphStep({
   repoName,
   step,
   isPrFlow,
+  isGiteaFlow,
   workflows,
 }: FlowGraphStepProps): JSX.Element {
   switch (step.stepSource) {
@@ -30,6 +32,7 @@ function FlowGraphStep({
           repoName={repoName}
           step={step}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           workflows={workflows}
         />
       );
@@ -40,6 +43,7 @@ function FlowGraphStep({
           repoName={repoName}
           step={step}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           workflows={workflows}
         />
       );
@@ -50,6 +54,7 @@ function FlowGraphStep({
           repoName={repoName}
           step={step}
           isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
           workflows={workflows}
         />
       );

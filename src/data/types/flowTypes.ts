@@ -19,6 +19,7 @@ interface FlowSpec {
 interface FlowMemo {
   trigger: Trigger;
   isPrFlow: boolean;
+  isGiteaFlow: boolean;
 }
 
 const StepSources = {

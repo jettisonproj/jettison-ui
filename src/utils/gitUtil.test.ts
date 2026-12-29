@@ -12,6 +12,7 @@ import {
   getRepoOrgAndName,
   getRepoPathLink,
   getRepoPrLink,
+  getRepoPrsLink,
   getRepoTreeLink,
   GitUtilError,
   sortByRepoName,
@@ -139,10 +140,33 @@ describe("getRepoCommitPathLink", () => {
 });
 
 describe("getRepoPrLink", () => {
-  it("builds pull request link and trims .git suffix", () => {
+  it("builds GitHub pull request link and trims .git suffix", () => {
     assert.strictEqual(
-      getRepoPrLink("https://github.com/org/repo.git", "42"),
+      getRepoPrLink("https://github.com/org/repo.git", "42", false),
       "https://github.com/org/repo/pull/42",
+    );
+  });
+
+  it("builds Gitea pull request link and trims .git suffix", () => {
+    assert.strictEqual(
+      getRepoPrLink("http://gitea.gitea:3000/org/repo.git", "42", true),
+      "http://gitea.localhost/org/repo/pulls/42",
+    );
+  });
+});
+
+describe("getRepoPrsLink", () => {
+  it("builds GitHub pull requests link and trims .git suffix", () => {
+    assert.strictEqual(
+      getRepoPrsLink("https://github.com/org/repo.git", false),
+      "https://github.com/org/repo/pulls",
+    );
+  });
+
+  it("builds Gitea pull requests link and trims .git suffix", () => {
+    assert.strictEqual(
+      getRepoPrsLink("http://gitea.gitea:3000/org/repo.git", true),
+      "http://gitea.localhost/org/repo/pulls",
     );
   });
 });

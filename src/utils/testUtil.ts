@@ -128,6 +128,7 @@ function getTestFlow({
         repoUrl: "https://github.com/org/repo",
       },
       isPrFlow: false,
+      isGiteaFlow: false,
     },
   };
 }
