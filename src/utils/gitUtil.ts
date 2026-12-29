@@ -82,8 +82,13 @@ function getRepoAuthorLink(
   repoUrl: string,
   baseRef: string,
   author: string,
+  isGiteaFlow: boolean,
 ): string {
   repoUrl = trimGitSuffix(repoUrl);
+  if (isGiteaFlow) {
+    repoUrl = replaceGiteaPrefixWithExternal(repoUrl);
+    return `${repoUrl}/commits/branch/${baseRef}/search?q=author%3A${author}`;
+  }
   return `${repoUrl}/commits/${baseRef}?author=${author}`;
 }
 
