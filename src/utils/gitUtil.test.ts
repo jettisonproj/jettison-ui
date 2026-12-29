@@ -73,37 +73,57 @@ describe("getDisplayCommit", () => {
 });
 
 describe("getRepoTreeLink", () => {
-  it("builds tree link with explicit baseRef", () => {
+  it("builds GitHub tree link with explicit baseRef", () => {
     assert.strictEqual(
-      getRepoTreeLink("https://github.com/org/repo.git", "develop"),
+      getRepoTreeLink("https://github.com/org/repo.git", false, "develop"),
       "https://github.com/org/repo/tree/develop",
     );
   });
 
-  it("uses default baseRef (main) when undefined", () => {
+  it("uses GitHub default baseRef (main) when undefined", () => {
     assert.strictEqual(
-      getRepoTreeLink("https://github.com/org/repo.git", undefined),
+      getRepoTreeLink("https://github.com/org/repo.git", false, undefined),
       "https://github.com/org/repo/tree/main",
     );
   });
 
-  it("trims .git suffix from the URL", () => {
+  it("trims GitHub .git suffix from the URL", () => {
     assert.strictEqual(
-      getRepoTreeLink("https://github.com/org/repo.git", "main"),
+      getRepoTreeLink("https://github.com/org/repo.git", false, "main"),
       "https://github.com/org/repo/tree/main",
+    );
+  });
+
+  it("builds Gitea tree link with explicit baseRef", () => {
+    assert.strictEqual(
+      getRepoTreeLink("http://gitea.gitea:3000/org/repo.git", true, "develop"),
+      "http://gitea.localhost/org/repo/src/branch/develop",
     );
   });
 });
 
 describe("getRepoPathLink", () => {
-  it("appends path to the tree link", () => {
+  it("appends Github path to the tree link", () => {
     assert.strictEqual(
       getRepoPathLink(
         "https://github.com/org/repo.git",
+        false,
         "main",
         "src/index.ts",
       ),
       "https://github.com/org/repo/tree/main/src/index.ts",
+    );
+  });
+
+  it("appends Gitea path to the tree link", () => {
+    assert.strictEqual(
+      getRepoPathLink(
+        "http://gitea.gitea:3000/org/repo.git",
+        true,
+        "main",
+        "src/index.ts",
+      ),
+      "http://gitea.localhost/org/repo/src/branch/main/src/index.ts",
     );
   });
 });

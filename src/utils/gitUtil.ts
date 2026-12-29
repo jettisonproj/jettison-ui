@@ -56,9 +56,17 @@ function getDisplayCommit(commit: string): string {
 /**
  * Get the link url to the root of the repo and baseRef
  */
-function getRepoTreeLink(repoUrl: string, baseRef: string | undefined): string {
+function getRepoTreeLink(
+  repoUrl: string,
+  isGiteaFlow: boolean,
+  baseRef: string | undefined,
+): string {
   repoUrl = trimGitSuffix(repoUrl);
   baseRef = baseRef ?? flowDefaults.baseRef;
+  if (isGiteaFlow) {
+    repoUrl = replaceGiteaPrefixWithExternal(repoUrl);
+    return `${repoUrl}/src/branch/${baseRef}`;
+  }
   return `${repoUrl}/tree/${baseRef}`;
 }
 
@@ -67,10 +75,11 @@ function getRepoTreeLink(repoUrl: string, baseRef: string | undefined): string {
  */
 function getRepoPathLink(
   repoUrl: string,
+  isGiteaFlow: boolean,
   baseRef: string | undefined,
   path: string,
 ): string {
-  const repoTreeLink = getRepoTreeLink(repoUrl, baseRef);
+  const repoTreeLink = getRepoTreeLink(repoUrl, isGiteaFlow, baseRef);
   return `${repoTreeLink}/${path}`;
 }
 

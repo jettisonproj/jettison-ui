@@ -66,7 +66,12 @@ function FlowNodeDetailsNavMenu({
 
   const { repoUrl, baseRef, repoPath } = argoCdStep;
 
-  const repoLink = getRepoPathLink(repoUrl, baseRef, repoPath);
+  const resourceDefinitionsLink = getResourceDefinitionsLink(
+    repoUrl,
+    baseRef,
+    repoPath,
+    isGiteaFlow,
+  );
   const applicationLink = getApplicationLink(application);
   const commitLink = getCommitLink(repoUrl, application, isGiteaFlow);
   const rolloutLink = getRolloutLink(applicationLink, rolloutResource);
@@ -90,15 +95,17 @@ function FlowNodeDetailsNavMenu({
         popover="auto"
       >
         <div className={styles.navMenuItems}>
-          <a
-            className={styles.navMenuItem}
-            href={repoLink}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <i className={`nf nf-fa-layer_group ${styles.navMenuItemIcon}`} />{" "}
-            Resource Definitions
-          </a>
+          {resourceDefinitionsLink && (
+            <a
+              className={styles.navMenuItem}
+              href={resourceDefinitionsLink}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <i className={`nf nf-fa-layer_group ${styles.navMenuItemIcon}`} />{" "}
+              Resource Definitions
+            </a>
+          )}
           {commitLink && (
             <a
               className={styles.navMenuItem}
@@ -175,6 +182,18 @@ function FlowNodeDetailsNavMenu({
       </div>
     </>
   );
+}
+
+function getResourceDefinitionsLink(
+  repoUrl: string,
+  baseRef: string | undefined,
+  repoPath: string,
+  isGiteaFlow: boolean | undefined,
+): string | null {
+  if (isGiteaFlow == null) {
+    return null;
+  }
+  return getRepoPathLink(repoUrl, isGiteaFlow, baseRef, repoPath);
 }
 
 function getApplicationLink(application?: Application): string | null {

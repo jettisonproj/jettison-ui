@@ -181,7 +181,7 @@ function RepoSubtitle({
       <FlowHistoryAuthor isGiteaFlow={isGiteaFlow} workflow={workflow} />
       <FlowHistoryTimestamp workflow={workflow} />
       <FlowHistoryDuration workflow={workflow} />
-      <FlowHistoryBranch workflow={workflow} />
+      <FlowHistoryBranch isGiteaFlow={isGiteaFlow} workflow={workflow} />
       <FlowHistoryActivePrWorkflows
         prFlowLink={prFlowLink}
         numActivePrWorkflows={numActivePrWorkflows}

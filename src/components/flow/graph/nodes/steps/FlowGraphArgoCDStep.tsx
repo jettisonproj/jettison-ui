@@ -38,7 +38,7 @@ function FlowGraphArgoCDStep({
   const { repoUrl, repoPath, baseRef } = step;
   const displayRepoPath = getDisplayRepoPath(repoPath, repoPath);
   const stepDetailsLink = getStepDetailsLink(repoOrg, repoName, isPrFlow, step);
-  const repoLink = getRepoPathLink(repoUrl, baseRef, repoPath);
+  const repoLink = getRepoPathLink(repoUrl, isGiteaFlow, baseRef, repoPath);
   const workflowNode = getLastWorkflowNodeForStep(step, workflows);
   return (
     <FlowGraphNode
