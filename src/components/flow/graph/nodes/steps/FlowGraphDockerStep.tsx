@@ -87,7 +87,12 @@ function FlowGraphDockerNode({
     nodeParameters,
     templateParameterMap,
   );
-  const repoLink = getRepoCommitPathLink(repoUrl, commitSha, dockerfilePath);
+  const repoLink = getRepoCommitPathLink(
+    repoUrl,
+    commitSha,
+    dockerfilePath,
+    isGiteaFlow,
+  );
   return (
     <>
       <FlowGraphNodeInfo

@@ -128,7 +128,7 @@ function FlowHistoryMessage({
   const { parameterMap } = workflow.memo;
   const commit = getWorkflowRevision(parameterMap);
   const repoUrl = getWorkflowRepo(parameterMap);
-  const commitLink = getRepoCommitLink(repoUrl, commit);
+  const commitLink = getRepoCommitLink(repoUrl, commit, isGiteaFlow);
   const title = getWorkflowRevisionTitle(parameterMap);
 
   return (

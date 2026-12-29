@@ -54,6 +54,7 @@ function ArgoCDFlowNodeDetails({
         repoOrg={repoOrg}
         repoName={repoName}
         isPrFlow={isPrFlow}
+        isGiteaFlow={isGiteaFlow}
         nodeName={nodeName}
         argoCdStep={argoCdStep}
         application={application}

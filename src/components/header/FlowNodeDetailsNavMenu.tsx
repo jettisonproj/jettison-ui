@@ -21,12 +21,14 @@ interface FlowNodeDetailsNavMenuProps {
   argoCdStep?: ArgoCDStep;
   application?: Application | undefined;
   rolloutResource?: ApplicationStatusResource | null;
+  isGiteaFlow?: boolean;
 }
 function FlowNodeDetailsNavMenu({
   nodeName,
   argoCdStep,
   application,
   rolloutResource,
+  isGiteaFlow,
 }: FlowNodeDetailsNavMenuProps): JSX.Element {
   const flowWebSocket = useContext(FlowWebSocketContext);
 
@@ -66,7 +68,7 @@ function FlowNodeDetailsNavMenu({
 
   const repoLink = getRepoPathLink(repoUrl, baseRef, repoPath);
   const applicationLink = getApplicationLink(application);
-  const commitLink = getCommitLink(repoUrl, application);
+  const commitLink = getCommitLink(repoUrl, application, isGiteaFlow);
   const rolloutLink = getRolloutLink(applicationLink, rolloutResource);
   const kubernetesApplicationLink = getKubernetesApplicationLink(application);
   const kubernetesRolloutLink = getKubernetesRolloutLink(rolloutResource);
@@ -186,11 +188,16 @@ function getApplicationLink(application?: Application): string | null {
 function getCommitLink(
   repoUrl: string,
   application?: Application,
+  isGiteaFlow?: boolean,
 ): string | null {
-  if (application == null) {
+  if (application == null || isGiteaFlow == null) {
     return null;
   }
-  return getRepoCommitLink(repoUrl, application.status.sync.revision);
+  return getRepoCommitLink(
+    repoUrl,
+    application.status.sync.revision,
+    isGiteaFlow,
+  );
 }
 
 function getRolloutLink(
