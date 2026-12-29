@@ -86,6 +86,7 @@ function Repo({
       </div>
       <RepoMessage pushFlow={pushFlow} workflow={pushWorkflow} />
       <RepoSubtitle
+        pushFlow={pushFlow}
         workflow={pushWorkflow}
         prFlowLink={prFlowLink}
         numActivePrWorkflows={numActivePrWorkflows}
@@ -108,12 +109,13 @@ function RepoStatusBadge({
   if (workflow === undefined) {
     return <FlowHistoryPendingBadge />;
   }
+  const { isGiteaFlow } = pushFlow.memo;
   return (
     <FlowHistoryStatusBadge
       className={styles.repoHistoryStatusBadge}
       workflow={workflow}
       isPrFlow={false}
-      isGiteaFlow={pushFlow.memo.isGiteaFlow}
+      isGiteaFlow={isGiteaFlow}
     />
   );
 }
@@ -150,16 +152,18 @@ function RepoMessageSkeleton(): JSX.Element {
 }
 
 interface RepoSubtitleProps {
+  pushFlow: Flow | null;
   workflow: Workflow | null | undefined;
   prFlowLink: string;
   numActivePrWorkflows: number;
 }
 function RepoSubtitle({
+  pushFlow,
   workflow,
   prFlowLink,
   numActivePrWorkflows,
 }: RepoSubtitleProps): JSX.Element {
-  if (workflow === null) {
+  if (workflow === null || pushFlow === null) {
     return <RepoSubtitleSkeleton />;
   }
   if (workflow === undefined) {
@@ -171,9 +175,10 @@ function RepoSubtitle({
       </div>
     );
   }
+  const { isGiteaFlow } = pushFlow.memo;
   return (
     <div className={styles.repoSubtitle}>
-      <FlowHistoryAuthor workflow={workflow} />
+      <FlowHistoryAuthor isGiteaFlow={isGiteaFlow} workflow={workflow} />
       <FlowHistoryTimestamp workflow={workflow} />
       <FlowHistoryDuration workflow={workflow} />
       <FlowHistoryBranch workflow={workflow} />

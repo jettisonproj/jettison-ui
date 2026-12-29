@@ -41,7 +41,7 @@ function FlowNodeHistoryItem({
         repoOrg={repoOrg}
         isSelected={isSelected}
       />
-      <FlowHistorySubtitle workflow={workflow} />
+      <FlowHistorySubtitle isGiteaFlow={isGiteaFlow} workflow={workflow} />
       <FlowHistoryDetails
         workflow={workflow}
         flowBaseUrl={flowNodeBaseUrl}

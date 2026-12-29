@@ -109,10 +109,27 @@ describe("getRepoPathLink", () => {
 });
 
 describe("getRepoAuthorLink", () => {
-  it("filters commits with branch and author", () => {
+  it("filters GitHub commits with branch and author", () => {
     assert.strictEqual(
-      getRepoAuthorLink("https://github.com/org/repo.git", "main", "user"),
+      getRepoAuthorLink(
+        "https://github.com/org/repo.git",
+        "main",
+        "user",
+        false,
+      ),
       "https://github.com/org/repo/commits/main?author=user",
+    );
+  });
+
+  it("filters Gitea commits with branch and author", () => {
+    assert.strictEqual(
+      getRepoAuthorLink(
+        "http://gitea.gitea:3000/org/repo.git",
+        "main",
+        "user",
+        true,
+      ),
+      "http://gitea.localhost/org/repo/commits/branch/main/search?q=author%3Auser",
     );
   });
 });

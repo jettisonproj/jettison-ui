@@ -59,7 +59,7 @@ function FlowHistoryItem({
         repoOrg={repoOrg}
         isSelected={isSelected}
       />
-      <FlowHistorySubtitle workflow={workflow} />
+      <FlowHistorySubtitle isGiteaFlow={isGiteaFlow} workflow={workflow} />
       <FlowHistoryGrid
         flowSteps={flowSteps}
         workflow={workflow}
@@ -193,14 +193,17 @@ function FlowHistoryMenu({
   );
 }
 
-interface FlowHistoryFieldProps {
+interface FlowHistorySubtitleProps {
+  isGiteaFlow: boolean;
   workflow: Workflow;
 }
-
-function FlowHistorySubtitle({ workflow }: FlowHistoryFieldProps): JSX.Element {
+function FlowHistorySubtitle({
+  isGiteaFlow,
+  workflow,
+}: FlowHistorySubtitleProps): JSX.Element {
   return (
     <div className={styles.historySubtitle}>
-      <FlowHistoryAuthor workflow={workflow} />
+      <FlowHistoryAuthor isGiteaFlow={isGiteaFlow} workflow={workflow} />
       <FlowHistoryTimestamp workflow={workflow} />
       <FlowHistoryDuration workflow={workflow} />
       <FlowHistoryBranch workflow={workflow} />
@@ -208,13 +211,16 @@ function FlowHistorySubtitle({ workflow }: FlowHistoryFieldProps): JSX.Element {
   );
 }
 
-function FlowHistoryAuthor({ workflow }: FlowHistoryFieldProps): JSX.Element {
+function FlowHistoryAuthor({
+  isGiteaFlow,
+  workflow,
+}: FlowHistorySubtitleProps): JSX.Element {
   const { parameterMap } = workflow.memo;
   const author = getWorkflowRevisionAuthor(parameterMap);
   const repoUrl = getWorkflowRepo(parameterMap);
   const revisionRef = getWorkflowRevisionRef(parameterMap);
   const branch = trimBranchPrefix(revisionRef);
-  const authorLink = getRepoAuthorLink(repoUrl, branch, author);
+  const authorLink = getRepoAuthorLink(repoUrl, branch, author, isGiteaFlow);
   return (
     <a
       href={authorLink}
@@ -226,6 +232,10 @@ function FlowHistoryAuthor({ workflow }: FlowHistoryFieldProps): JSX.Element {
       <span className={styles.historySubtitleText}>{author}</span>
     </a>
   );
+}
+
+interface FlowHistoryFieldProps {
+  workflow: Workflow;
 }
 
 function FlowHistoryTimestamp({
