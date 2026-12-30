@@ -14,7 +14,6 @@ import {
 } from "src/utils/gitUtil.ts";
 
 const BUILD_DISPLAY_NAME = "BUILD";
-const PUBLISH_DISPLAY_NAME = "PUBLISH";
 const CREATE_PR_DISPLAY_NAME = "CREATE PR";
 const PR_DISPLAY_NAME = "PR";
 const PUSH_DISPLAY_NAME = "PUSH";
@@ -208,6 +207,5 @@ export {
   isGiteaTrigger,
   isPullRequestTrigger,
   PR_DISPLAY_NAME,
-  PUBLISH_DISPLAY_NAME,
   PUSH_DISPLAY_NAME,
 };
