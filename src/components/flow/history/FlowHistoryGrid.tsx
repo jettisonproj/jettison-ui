@@ -16,7 +16,6 @@ import { NodePhases, TemplateNames } from "src/data/types/workflowTypes.ts";
 import {
   BUILD_DISPLAY_NAME,
   CREATE_PR_DISPLAY_NAME,
-  PUBLISH_DISPLAY_NAME,
 } from "src/utils/flowUtil.ts";
 import { getDisplayRepoPath } from "src/utils/gitUtil.ts";
 import {
@@ -96,13 +95,9 @@ function getNodeTitleName(node: WorkflowMemoStatusNode): string {
         node.templateParameterMap,
       );
     }
-    case TemplateNames.DockerBuildTest: {
+    case TemplateNames.DockerBuild: {
       return BUILD_DISPLAY_NAME;
     }
-    case TemplateNames.DockerBuildTestPublish: {
-      return PUBLISH_DISPLAY_NAME;
-    }
-    case TemplateNames.ArgoCD:
     case TemplateNames.ArgoCDGitea:
     case TemplateNames.ArgoCDGitHub: {
       const resourcePath = getMemoResourcePath(
@@ -111,7 +106,6 @@ function getNodeTitleName(node: WorkflowMemoStatusNode): string {
       );
       return getDisplayRepoPath(resourcePath, resourcePath);
     }
-    case TemplateNames.CreatePR:
     case TemplateNames.GiteaCreatePR:
     case TemplateNames.GitHubCreatePR: {
       return CREATE_PR_DISPLAY_NAME;
@@ -131,11 +125,8 @@ function getNodeTitleName(node: WorkflowMemoStatusNode): string {
 
 function getNodePendingCreationTitleName(nodePendingCreation: Step): string {
   switch (nodePendingCreation.stepSource) {
-    case StepSources.DockerBuildTest: {
+    case StepSources.DockerBuild: {
       return BUILD_DISPLAY_NAME;
-    }
-    case StepSources.DockerBuildTestPublish: {
-      return PUBLISH_DISPLAY_NAME;
     }
     case StepSources.GitHubCreatePR: {
       return CREATE_PR_DISPLAY_NAME;

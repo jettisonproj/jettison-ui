@@ -24,8 +24,7 @@ function FlowGraphStep({
   workflows,
 }: FlowGraphStepProps): JSX.Element {
   switch (step.stepSource) {
-    case StepSources.DockerBuildTest:
-    case StepSources.DockerBuildTestPublish:
+    case StepSources.DockerBuild:
       return (
         <FlowGraphDockerStep
           repoOrg={repoOrg}

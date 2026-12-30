@@ -23,8 +23,7 @@ interface FlowMemo {
 }
 
 const StepSources = {
-  DockerBuildTest: "DockerBuildTest",
-  DockerBuildTestPublish: "DockerBuildTestPublish",
+  DockerBuild: "DockerBuild",
   ArgoCD: "ArgoCD",
   GitHubCreatePR: "GitHubCreatePR",
 } as const;
@@ -36,14 +35,8 @@ interface BaseStep {
   dependsOn?: string[];
 }
 
-interface DockerBuildTestStep extends BaseStep {
-  stepSource: typeof StepSources.DockerBuildTest;
-  dockerfilePath?: string;
-  dockerContextDir?: string;
-}
-
-interface DockerBuildTestPublishStep extends BaseStep {
-  stepSource: typeof StepSources.DockerBuildTestPublish;
+interface DockerBuildStep extends BaseStep {
+  stepSource: typeof StepSources.DockerBuild;
   dockerfilePath?: string;
   dockerContextDir?: string;
 }
@@ -63,11 +56,7 @@ interface GitHubCreatePRStep extends BaseStep {
   filePaths: string[];
 }
 
-type Step =
-  | DockerBuildTestStep
-  | DockerBuildTestPublishStep
-  | ArgoCDStep
-  | GitHubCreatePRStep;
+type Step = DockerBuildStep | ArgoCDStep | GitHubCreatePRStep;
 
 const TriggerSources = {
   GiteaPullRequest: "GiteaPullRequest",
@@ -121,8 +110,7 @@ interface PushPrFlows {
 
 export type {
   ArgoCDStep,
-  DockerBuildTestPublishStep,
-  DockerBuildTestStep,
+  DockerBuildStep,
   Flow,
   GiteaPullRequestTrigger,
   GiteaPushTrigger,

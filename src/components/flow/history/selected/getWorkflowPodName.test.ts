@@ -23,14 +23,14 @@ describe("getWorkflowPodName", () => {
   });
 
   it("computes prefix and hash for a normal pod node", () => {
-    // prefix = "my-workflow-docker-build-test", hash of "my-workflow-step" = 1497189440
+    // prefix = "my-workflow-docker-build", hash of "my-workflow-step" = 1497189440
     const node = getTestNode({
       displayName: "my-workflow-step",
       type: NodeTypes.Pod,
     });
     assert.strictEqual(
       getWorkflowPodName("my-workflow", node),
-      "my-workflow-docker-build-test-1497189440",
+      "my-workflow-docker-build-1497189440",
     );
   });
 
@@ -42,12 +42,12 @@ describe("getWorkflowPodName", () => {
     });
     assert.strictEqual(
       getWorkflowPodName("my-workflow", node),
-      "my-workflow-docker-build-test-1497189440",
+      "my-workflow-docker-build-1497189440",
     );
   });
 
   it("truncates the prefix when it exceeds the max length", () => {
-    // workflowName (240) + "-docker-build-test" (18) = 258 chars > 242 limit
+    // workflowName (240) + "-docker-build" (18) = 258 chars > 242 limit
     // truncated prefix = workflowName (240) + "-d" = 242 chars
     // hash of "some-node" = 954883824
     const longWorkflowName = "w".repeat(240);
