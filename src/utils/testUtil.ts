@@ -30,7 +30,7 @@ function getTestNode({
   phase = NodePhases.Running,
   type = NodeTypes.Pod,
   templateRef = {
-    template: TemplateNames.DockerBuildTest,
+    template: TemplateNames.DockerBuild,
   },
   startedAt = "2026-01-01T00:00:00Z",
   ...rest

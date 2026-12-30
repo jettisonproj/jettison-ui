@@ -39,8 +39,7 @@ function getFlowTriggerNode(
 
 function getStepHeight(stepSource: StepSource): number {
   switch (stepSource) {
-    case StepSources.DockerBuildTest:
-    case StepSources.DockerBuildTestPublish:
+    case StepSources.DockerBuild:
     case StepSources.GitHubCreatePR:
       return DOCKER_NODE_HEIGHT;
     case StepSources.ArgoCD:

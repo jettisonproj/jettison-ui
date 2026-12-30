@@ -332,7 +332,7 @@ describe("getLastWorkflowNodeForTrigger", () => {
     const testWorkflow = getTestWorkflow({
       workflowNodes: [
         {
-          displayName: "DockerBuildTest",
+          displayName: "DockerBuild",
         },
       ],
     });
@@ -361,14 +361,14 @@ describe("getLastWorkflowNodeForTrigger", () => {
 describe("getLastWorkflowNodeForStep", () => {
   it("returns null for an empty workflow list", () => {
     const step: Step = {
-      stepSource: StepSources.DockerBuildTest,
+      stepSource: StepSources.DockerBuild,
     };
     assert.isNull(getLastWorkflowNodeForStep(step, []));
   });
 
   it("returns null when no matching node", () => {
     const step: Step = {
-      stepSource: StepSources.DockerBuildTest,
+      stepSource: StepSources.DockerBuild,
     };
     const testWorkflow = getTestWorkflow({
       workflowNodes: [
@@ -382,12 +382,12 @@ describe("getLastWorkflowNodeForStep", () => {
 
   it("returns null when the node phase is Skipped", () => {
     const step: Step = {
-      stepSource: StepSources.DockerBuildTest,
+      stepSource: StepSources.DockerBuild,
     };
     const testWorkflow = getTestWorkflow({
       workflowNodes: [
         {
-          displayName: "DockerBuildTest",
+          displayName: "DockerBuild",
           phase: NodePhases.Skipped,
         },
       ],
@@ -397,12 +397,12 @@ describe("getLastWorkflowNodeForStep", () => {
 
   it("returns null when the node phase is Omitted", () => {
     const step: Step = {
-      stepSource: StepSources.DockerBuildTest,
+      stepSource: StepSources.DockerBuild,
     };
     const testWorkflow = getTestWorkflow({
       workflowNodes: [
         {
-          displayName: "DockerBuildTest",
+          displayName: "DockerBuild",
           phase: NodePhases.Omitted,
         },
       ],
@@ -412,12 +412,12 @@ describe("getLastWorkflowNodeForStep", () => {
 
   it("returns null when jettison-deploy-step-status output is Skipped", () => {
     const step: Step = {
-      stepSource: StepSources.DockerBuildTest,
+      stepSource: StepSources.DockerBuild,
     };
     const testWorkflow = getTestWorkflow({
       workflowNodes: [
         {
-          displayName: "DockerBuildTest",
+          displayName: "DockerBuild",
           phase: NodePhases.Succeeded,
           outputs: {
             parameters: [
@@ -435,12 +435,12 @@ describe("getLastWorkflowNodeForStep", () => {
 
   it("returns null when jettison-deploy-step-status output is Skipped", () => {
     const step: Step = {
-      stepSource: StepSources.DockerBuildTest,
+      stepSource: StepSources.DockerBuild,
     };
     const testWorkflow = getTestWorkflow({
       workflowNodes: [
         {
-          displayName: "DockerBuildTest",
+          displayName: "DockerBuild",
           phase: NodePhases.Succeeded,
           outputs: {
             parameters: [
@@ -458,17 +458,17 @@ describe("getLastWorkflowNodeForStep", () => {
 
   it("looks up by stepSource by default", () => {
     const step: Step = {
-      stepSource: StepSources.DockerBuildTest,
+      stepSource: StepSources.DockerBuild,
     };
     const testWorkflow = getTestWorkflow({
       workflowNodes: [
         {
-          displayName: "DockerBuildTest",
+          displayName: "DockerBuild",
           phase: NodePhases.Succeeded,
         },
       ],
     });
-    const testNode = testWorkflow.memo.nodes.DockerBuildTest;
+    const testNode = testWorkflow.memo.nodes.DockerBuild;
 
     const result = getLastWorkflowNodeForStep(step, [testWorkflow]);
     assert.isNotNull(result);
@@ -480,7 +480,7 @@ describe("getLastWorkflowNodeForStep", () => {
 
   it("looks up by stepName if provided", () => {
     const step: Step = {
-      stepSource: StepSources.DockerBuildTest,
+      stepSource: StepSources.DockerBuild,
       stepName: "custom-build-test",
     };
     const testWorkflow = getTestWorkflow({
@@ -503,12 +503,12 @@ describe("getLastWorkflowNodeForStep", () => {
 
   it("returns the first non-skipped match across multiple workflows", () => {
     const step: Step = {
-      stepSource: StepSources.DockerBuildTest,
+      stepSource: StepSources.DockerBuild,
     };
     const skippedWorkflow = getTestWorkflow({
       workflowNodes: [
         {
-          displayName: "DockerBuildTest",
+          displayName: "DockerBuild",
           phase: NodePhases.Skipped,
         },
       ],
@@ -516,12 +516,12 @@ describe("getLastWorkflowNodeForStep", () => {
     const validWorkflow = getTestWorkflow({
       workflowNodes: [
         {
-          displayName: "DockerBuildTest",
+          displayName: "DockerBuild",
           phase: NodePhases.Succeeded,
         },
       ],
     });
-    const validNode = validWorkflow.memo.nodes.DockerBuildTest;
+    const validNode = validWorkflow.memo.nodes.DockerBuild;
     const result = getLastWorkflowNodeForStep(step, [
       skippedWorkflow,
       validWorkflow,
@@ -637,7 +637,7 @@ describe("workflowMemoNodeCompareFn", () => {
       displayName: TRIGGER_NODE_NAME,
     });
     const testNode2 = getTestNode({
-      displayName: "DockerBuildTest",
+      displayName: "DockerBuild",
     });
 
     const testMemoNode1 = testNode1.memo;
@@ -652,7 +652,7 @@ describe("workflowMemoNodeCompareFn", () => {
 
   it("older nodes come first", () => {
     const testNode1 = getTestNode({
-      displayName: "DockerBuildTest",
+      displayName: "DockerBuild",
       startedAt: "2026-01-01T00:00:00Z",
     });
     const testNode2 = getTestNode({

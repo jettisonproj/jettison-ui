@@ -64,7 +64,7 @@ describe("getTriggerDetailsLink", () => {
 
 describe("getStepDetailsLink", () => {
   it("builds a PR flow link using the step name", () => {
-    const step = { stepSource: StepSources.DockerBuildTest, stepName: "build" };
+    const step = { stepSource: StepSources.DockerBuild, stepName: "build" };
     assert.strictEqual(
       getStepDetailsLink("org", "repo", true, step),
       "/flows/org/repo/pr/build",
@@ -72,7 +72,7 @@ describe("getStepDetailsLink", () => {
   });
 
   it("builds a push flow link using the step name", () => {
-    const step = { stepSource: StepSources.DockerBuildTest, stepName: "build" };
+    const step = { stepSource: StepSources.DockerBuild, stepName: "build" };
     assert.strictEqual(
       getStepDetailsLink("org", "repo", false, step),
       "/flows/org/repo/push/build",
@@ -80,10 +80,10 @@ describe("getStepDetailsLink", () => {
   });
 
   it("falls back to stepSource when stepName is not set", () => {
-    const step = { stepSource: StepSources.DockerBuildTest };
+    const step = { stepSource: StepSources.DockerBuild };
     assert.strictEqual(
       getStepDetailsLink("org", "repo", false, step),
-      "/flows/org/repo/push/DockerBuildTest",
+      "/flows/org/repo/push/DockerBuild",
     );
   });
 });
