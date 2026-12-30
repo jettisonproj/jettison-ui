@@ -48,10 +48,16 @@ RUN npm run build
 # Avoid failing the integration tests to capture playwright test results
 FROM build AS test
 RUN npm run lint && \
-  npm run test
+  npm run test && \
+  cd tests/e2e && \
+  if ! npm run test; then touch tests-failed.txt; fi && \
+  tar -czf playwright-report.tar.gz playwright-report && \
+  tar -czf test-results.tar.gz test-results
 
 # Capture test artifacts
 FROM scratch AS test-results
+COPY --from=test /home/node/tests/e2e/playwright-report.tar.gz /playwright-report.tar.gz
+COPY --from=test /home/node/tests/e2e/test-results.tar.gz /test-results.tar.gz
 
 # Build the Integration Tests
 FROM test AS integration-test
