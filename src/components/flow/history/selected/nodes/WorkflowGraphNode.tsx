@@ -7,7 +7,6 @@ import { TemplateNames } from "src/data/types/workflowTypes.ts";
 import {
   BUILD_DISPLAY_NAME,
   CREATE_PR_DISPLAY_NAME,
-  PUBLISH_DISPLAY_NAME,
 } from "src/utils/flowUtil.ts";
 import { getDisplayRepoPath } from "src/utils/gitUtil.ts";
 import {
@@ -55,7 +54,7 @@ function WorkflowGraphNode({
         />
       );
     }
-    case TemplateNames.DockerBuildTest: {
+    case TemplateNames.DockerBuild: {
       return (
         <FlowGraphNode
           headerClass={className}
@@ -65,17 +64,6 @@ function WorkflowGraphNode({
         />
       );
     }
-    case TemplateNames.DockerBuildTestPublish: {
-      return (
-        <FlowGraphNode
-          headerClass={className}
-          headerLink={`${workflowBaseUrl}?node=${node.displayName}`}
-          titleIcon={`nf nf-fa-docker ${styles.dockerIcon}`}
-          titleText={PUBLISH_DISPLAY_NAME}
-        />
-      );
-    }
-    case TemplateNames.ArgoCD:
     case TemplateNames.ArgoCDGitea:
     case TemplateNames.ArgoCDGitHub: {
       const resourcePath = getNodeResourcePath(
@@ -92,7 +80,6 @@ function WorkflowGraphNode({
         />
       );
     }
-    case TemplateNames.CreatePR:
     case TemplateNames.GiteaCreatePR:
     case TemplateNames.GitHubCreatePR: {
       return (

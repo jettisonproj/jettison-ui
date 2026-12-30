@@ -6,17 +6,9 @@ import {
   FlowGraphNode,
   FlowGraphNodeInfo,
 } from "src/components/flow/graph/nodes/FlowGraphNode.tsx";
-import type {
-  DockerBuildTestPublishStep,
-  DockerBuildTestStep,
-} from "src/data/types/flowTypes.ts";
-import { StepSources } from "src/data/types/flowTypes.ts";
+import type { DockerBuildStep } from "src/data/types/flowTypes.ts";
 import type { Workflow } from "src/data/types/workflowTypes.ts";
-import {
-  BUILD_DISPLAY_NAME,
-  getStepDetailsLink,
-  PUBLISH_DISPLAY_NAME,
-} from "src/utils/flowUtil.ts";
+import { BUILD_DISPLAY_NAME, getStepDetailsLink } from "src/utils/flowUtil.ts";
 import { getRepoCommitPathLink } from "src/utils/gitUtil.ts";
 import {
   getLastWorkflowNodeForStep,
@@ -28,7 +20,7 @@ import {
 interface FlowGraphDockerStepProps {
   repoOrg: string;
   repoName: string;
-  step: DockerBuildTestStep | DockerBuildTestPublishStep;
+  step: DockerBuildStep;
   isPrFlow: boolean;
   isGiteaFlow: boolean;
   workflows: Workflow[];
@@ -41,7 +33,6 @@ function FlowGraphDockerStep({
   isGiteaFlow,
   workflows,
 }: FlowGraphDockerStepProps): JSX.Element {
-  const displayEvent = getDisplayEvent(step);
   const stepDetailsLink = getStepDetailsLink(repoOrg, repoName, isPrFlow, step);
 
   return (
@@ -49,7 +40,7 @@ function FlowGraphDockerStep({
       headerClass={styles.nodeRowHeader}
       headerLink={stepDetailsLink}
       titleIcon={`nf nf-fa-docker ${styles.dockerIcon}`}
-      titleText={displayEvent}
+      titleText={BUILD_DISPLAY_NAME}
     >
       <FlowGraphDockerNode
         step={step}
@@ -62,7 +53,7 @@ function FlowGraphDockerStep({
 }
 
 interface FlowGraphDockerNodeProps {
-  step: DockerBuildTestStep | DockerBuildTestPublishStep;
+  step: DockerBuildStep;
   isPrFlow: boolean;
   isGiteaFlow: boolean;
   workflows: Workflow[];
@@ -112,29 +103,6 @@ function FlowGraphDockerNode({
       </a>
     </>
   );
-}
-
-function getDisplayEvent(
-  step: DockerBuildTestStep | DockerBuildTestPublishStep,
-): string {
-  switch (step.stepSource) {
-    case StepSources.DockerBuildTest:
-      return BUILD_DISPLAY_NAME;
-    case StepSources.DockerBuildTestPublish:
-      return PUBLISH_DISPLAY_NAME;
-    default:
-      step satisfies never;
-      console.log("unknown step");
-      console.log(step);
-      throw new FlowGraphDockerStepError("invalid step source");
-  }
-}
-
-class FlowGraphDockerStepError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = this.constructor.name;
-  }
 }
 
 export { FlowGraphDockerStep };

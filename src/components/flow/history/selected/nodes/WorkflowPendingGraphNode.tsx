@@ -8,7 +8,6 @@ import { StepSources } from "src/data/types/flowTypes.ts";
 import {
   BUILD_DISPLAY_NAME,
   CREATE_PR_DISPLAY_NAME,
-  PUBLISH_DISPLAY_NAME,
 } from "src/utils/flowUtil.ts";
 import { getDisplayRepoPath } from "src/utils/gitUtil.ts";
 
@@ -21,23 +20,13 @@ function WorkflowPendingGraphNode({
     ? styles.nodeRowHeaderSelected
     : styles.nodeRowHeaderOnly;
   switch (nodePendingCreation.stepSource) {
-    case StepSources.DockerBuildTest: {
+    case StepSources.DockerBuild: {
       return (
         <FlowGraphNode
           headerClass={className}
           headerLink={`${workflowBaseUrl}?node=${flowDefaultStepName(nodePendingCreation)}`}
           titleIcon={`nf nf-fa-docker ${styles.dockerIcon}`}
           titleText={BUILD_DISPLAY_NAME}
-        />
-      );
-    }
-    case StepSources.DockerBuildTestPublish: {
-      return (
-        <FlowGraphNode
-          headerClass={className}
-          headerLink={`${workflowBaseUrl}?node=${flowDefaultStepName(nodePendingCreation)}`}
-          titleIcon={`nf nf-fa-docker ${styles.dockerIcon}`}
-          titleText={PUBLISH_DISPLAY_NAME}
         />
       );
     }

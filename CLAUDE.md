@@ -59,7 +59,7 @@ Resources include: flows, applications, workflows, pods, container logs.
 
 ### Key Type Patterns
 
-- **Discriminated unions** for `Step` types: `DockerBuildTestStep | DockerBuildTestPublishStep | ArgoCDStep`
+- **Discriminated unions** for `Step` types: `DockerBuild | ArgoCDStep`
 - **Discriminated unions** for `Trigger` types: `GiteaPullRequest | GiteaPush | GitHubPullRequest | GitHubPush`
 - **`FlowMemo`** interface augments server data with client-computed fields (e.g., `isPrFlow`), computed once in `resourceEventMemo.ts` and stored alongside immutable server data
 
