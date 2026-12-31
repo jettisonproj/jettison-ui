@@ -7,13 +7,6 @@ const GITEA_PREFIX = "http://gitea.gitea:3000/";
 const EXTERNAL_GITEA_PREFIX = "http://gitea.localhost/";
 const GITHUB_PREFIX = "https://github.com/";
 
-function appendGitSuffix(s: string): string {
-  if (s.endsWith(GIT_SUFFIX)) {
-    return s;
-  }
-  return `${s}${GIT_SUFFIX}`;
-}
-
 function trimGitSuffix(s: string): string {
   if (s.endsWith(GIT_SUFFIX)) {
     return s.slice(0, -1 * GIT_SUFFIX.length);
@@ -233,7 +226,6 @@ class GitUtilError extends Error {
 }
 
 export {
-  appendGitSuffix,
   getDisplayCommit,
   getDisplayRepoPath,
   getGiteaRepoOrgName,
