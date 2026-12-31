@@ -14,7 +14,6 @@ import {
 } from "src/providers/resourceEventMemo.ts";
 import { transformContainerLogLines } from "src/utils/containerLogUtil.ts";
 import { getRepoOrgNameForTrigger } from "src/utils/flowUtil.ts";
-import { appendGitSuffix } from "src/utils/gitUtil.ts";
 
 const DELETE_EVENT_ANNOTATION =
   "workflows.jettisonproj.io/v1alpha1/watcher-event-type";
@@ -197,9 +196,7 @@ class ResourceEventHandler {
     const recreatedCloneUrls = new Set();
 
     for (const applicationEvent of this.#applicationEvents) {
-      const { repoURL: repoUrl, path } = applicationEvent.spec.source;
-      const cloneUrl = appendGitSuffix(repoUrl);
-      // todo standardize on clone url or repo url
+      const { repoURL: cloneUrl, path } = applicationEvent.spec.source;
       const cloneUrlPaths = newApplications.get(cloneUrl);
 
       if (this.#isDeleteEvent(applicationEvent)) {

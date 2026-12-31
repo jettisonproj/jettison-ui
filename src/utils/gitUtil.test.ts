@@ -1,7 +1,6 @@
 import { assert, describe, it } from "vitest";
 
 import {
-  appendGitSuffix,
   getDisplayCommit,
   getDisplayRepoPath,
   getGiteaRepoOrgName,
@@ -19,22 +18,6 @@ import {
   trimBranchPrefix,
   trimGitSuffix,
 } from "src/utils/gitUtil.ts";
-
-describe("appendGitSuffix", () => {
-  it("appends .git when missing", () => {
-    assert.strictEqual(
-      appendGitSuffix("https://github.com/org/repo"),
-      "https://github.com/org/repo.git",
-    );
-  });
-
-  it("is idempotent when .git already present", () => {
-    assert.strictEqual(
-      appendGitSuffix("https://github.com/org/repo.git"),
-      "https://github.com/org/repo.git",
-    );
-  });
-});
 
 describe("trimGitSuffix", () => {
   it("removes .git suffix", () => {
