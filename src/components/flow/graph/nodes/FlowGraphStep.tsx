@@ -3,6 +3,7 @@ import type { JSX } from "react";
 import { FlowGraphArgoCDStep } from "src/components/flow/graph/nodes/steps/FlowGraphArgoCDStep.tsx";
 import { FlowGraphDockerStep } from "src/components/flow/graph/nodes/steps/FlowGraphDockerStep.tsx";
 import { FlowGraphGitHubCreatePRStep } from "src/components/flow/graph/nodes/steps/FlowGraphGitHubCreatePRStep.tsx";
+import { FlowGraphPreviewEnvStep } from "src/components/flow/graph/nodes/steps/FlowGraphPreviewEnvStep.tsx";
 import type { Step } from "src/data/types/flowTypes.ts";
 import { StepSources } from "src/data/types/flowTypes.ts";
 import type { Workflow } from "src/data/types/workflowTypes.ts";
@@ -49,6 +50,17 @@ function FlowGraphStep({
     case StepSources.GitHubCreatePR:
       return (
         <FlowGraphGitHubCreatePRStep
+          repoOrg={repoOrg}
+          repoName={repoName}
+          step={step}
+          isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
+          workflows={workflows}
+        />
+      );
+    case StepSources.PreviewEnv:
+      return (
+        <FlowGraphPreviewEnvStep
           repoOrg={repoOrg}
           repoName={repoName}
           step={step}

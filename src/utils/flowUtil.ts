@@ -17,6 +17,7 @@ const BUILD_DISPLAY_NAME = "BUILD";
 const CREATE_PR_DISPLAY_NAME = "CREATE PR";
 const PR_DISPLAY_NAME = "PR";
 const PUSH_DISPLAY_NAME = "PUSH";
+const PREVIEW_ENV_DISPLAY_NAME = "PREVIEW";
 
 function getTriggerDisplayName(isPrFlow: boolean): string {
   if (isPrFlow) {
@@ -207,5 +208,6 @@ export {
   isGiteaTrigger,
   isPullRequestTrigger,
   PR_DISPLAY_NAME,
+  PREVIEW_ENV_DISPLAY_NAME,
   PUSH_DISPLAY_NAME,
 };

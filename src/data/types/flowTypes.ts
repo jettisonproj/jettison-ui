@@ -26,6 +26,7 @@ const StepSources = {
   DockerBuild: "DockerBuild",
   ArgoCD: "ArgoCD",
   GitHubCreatePR: "GitHubCreatePR",
+  PreviewEnv: "PreviewEnv",
 } as const;
 type StepSource = (typeof StepSources)[keyof typeof StepSources];
 
@@ -56,7 +57,14 @@ interface GitHubCreatePRStep extends BaseStep {
   filePaths: string[];
 }
 
-type Step = DockerBuildStep | ArgoCDStep | GitHubCreatePRStep;
+interface PreviewEnvStep extends BaseStep {
+  stepSource: typeof StepSources.PreviewEnv;
+  repoUrl: string;
+  repoPath: string;
+  baseRef?: string;
+}
+
+type Step = DockerBuildStep | ArgoCDStep | GitHubCreatePRStep | PreviewEnvStep;
 
 const TriggerSources = {
   GiteaPullRequest: "GiteaPullRequest",
@@ -117,6 +125,7 @@ export type {
   GitHubCreatePRStep,
   GitHubPullRequestTrigger,
   GitHubPushTrigger,
+  PreviewEnvStep,
   PushPrFlows,
   Step,
   Trigger,

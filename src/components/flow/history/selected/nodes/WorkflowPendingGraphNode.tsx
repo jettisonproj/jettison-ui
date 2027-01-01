@@ -8,6 +8,7 @@ import { StepSources } from "src/data/types/flowTypes.ts";
 import {
   BUILD_DISPLAY_NAME,
   CREATE_PR_DISPLAY_NAME,
+  PREVIEW_ENV_DISPLAY_NAME,
 } from "src/utils/flowUtil.ts";
 import { getDisplayRepoPath } from "src/utils/gitUtil.ts";
 
@@ -48,6 +49,16 @@ function WorkflowPendingGraphNode({
           headerLink={`${workflowBaseUrl}?node=${flowDefaultStepName(nodePendingCreation)}`}
           titleIcon={`nf nf-md-source_pull ${styles.createPrIcon}`}
           titleText={CREATE_PR_DISPLAY_NAME}
+        />
+      );
+    }
+    case StepSources.PreviewEnv: {
+      return (
+        <FlowGraphNode
+          headerClass={className}
+          headerLink={`${workflowBaseUrl}?node=${flowDefaultStepName(nodePendingCreation)}`}
+          titleIcon={`nf nf-fa-cubes ${styles.k8sIcon}`}
+          titleText={PREVIEW_ENV_DISPLAY_NAME}
         />
       );
     }
