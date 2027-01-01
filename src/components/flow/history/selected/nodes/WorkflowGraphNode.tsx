@@ -7,6 +7,7 @@ import { TemplateNames } from "src/data/types/workflowTypes.ts";
 import {
   BUILD_DISPLAY_NAME,
   CREATE_PR_DISPLAY_NAME,
+  PREVIEW_ENV_DISPLAY_NAME,
 } from "src/utils/flowUtil.ts";
 import { getDisplayRepoPath } from "src/utils/gitUtil.ts";
 import {
@@ -86,8 +87,18 @@ function WorkflowGraphNode({
         <FlowGraphNode
           headerClass={className}
           headerLink={`${workflowBaseUrl}?node=${node.displayName}`}
-          titleIcon={`nf nf-md-source_pull ${styles.createPrIcon}`}
+          titleIcon={`nf nf-md-source_pull ${styles.k8sIcon}`}
           titleText={CREATE_PR_DISPLAY_NAME}
+        />
+      );
+    }
+    case TemplateNames.PreviewEnv: {
+      return (
+        <FlowGraphNode
+          headerClass={className}
+          headerLink={`${workflowBaseUrl}?node=${node.displayName}`}
+          titleIcon={`nf nf-fa-cubes ${styles.createPrIcon}`}
+          titleText={PREVIEW_ENV_DISPLAY_NAME}
         />
       );
     }

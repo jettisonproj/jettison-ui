@@ -41,6 +41,7 @@ function getStepHeight(stepSource: StepSource): number {
   switch (stepSource) {
     case StepSources.DockerBuild:
     case StepSources.GitHubCreatePR:
+    case StepSources.PreviewEnv:
       return DOCKER_NODE_HEIGHT;
     case StepSources.ArgoCD:
       return ARGO_NODE_HEIGHT;

@@ -16,6 +16,7 @@ import { NodePhases, TemplateNames } from "src/data/types/workflowTypes.ts";
 import {
   BUILD_DISPLAY_NAME,
   CREATE_PR_DISPLAY_NAME,
+  PREVIEW_ENV_DISPLAY_NAME,
 } from "src/utils/flowUtil.ts";
 import { getDisplayRepoPath } from "src/utils/gitUtil.ts";
 import {
@@ -114,6 +115,9 @@ function getNodeTitleName(node: WorkflowMemoStatusNode): string {
     case TemplateNames.GitHubCheckComplete: {
       return EXIT_NODE_NAME;
     }
+    case TemplateNames.PreviewEnv: {
+      return PREVIEW_ENV_DISPLAY_NAME;
+    }
     default: {
       template satisfies never;
       console.log("invalid template name in history grid");
@@ -134,6 +138,9 @@ function getNodePendingCreationTitleName(nodePendingCreation: Step): string {
     case StepSources.ArgoCD: {
       const { repoPath } = nodePendingCreation;
       return getDisplayRepoPath(repoPath, repoPath);
+    }
+    case StepSources.PreviewEnv: {
+      return PREVIEW_ENV_DISPLAY_NAME;
     }
     default: {
       nodePendingCreation satisfies never;
