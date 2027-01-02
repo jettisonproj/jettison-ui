@@ -1,9 +1,8 @@
-/* todo revisit section once other sections are implemented */
 .deployStepsHeader {
   cursor: pointer;
   margin: 0;
-  margin-bottom: 26px;
-  margin-top: 18px;
+  margin-bottom: 22px;
+  margin-top: 6px;
 }
 
 .deployStepsHeader:hover {
@@ -14,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 33px;
+  margin-top: 0;
   padding-bottom: 0;
   margin-bottom: 10px;
 }

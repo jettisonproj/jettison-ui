@@ -1,0 +1,10 @@
+.deployHistorySectionTitle {
+  min-width: var(--content-width);
+  margin: 28px 0 22px;
+}
+
+.podResourcesSectionTitle {
+  width: var(--content-width);
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
