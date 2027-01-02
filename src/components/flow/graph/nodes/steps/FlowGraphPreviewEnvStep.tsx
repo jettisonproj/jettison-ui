@@ -89,7 +89,6 @@ function FlowGraphPreviewEnvNode({
       />
       <div className={styles.nodeDivider} />
       <Link className={styles.nodeRowLink} to={stepDetailsLink}>
-        <i className={`nf nf-fa-cubes ${styles.previewEnvPodsIcon}`} />
         <FlowGraphPreviewEnvCount
           // The repoOrg and namespace are expected to match
           namespace={repoOrg}
@@ -132,10 +131,18 @@ function FlowGraphPreviewEnvCount({
     [namespacePods, repoUrl, repoPath],
   );
 
+  if (numPreviewEnvPods === 0) {
+    return (
+      <span className={styles.nodeTextSub}>Waiting for preview pods…</span>
+    );
+  }
   return (
-    <span className={styles.nodeTextSub}>
-      {numPreviewEnvPods} Preview Pod{numPreviewEnvPods === 1 ? "" : "s"}
-    </span>
+    <>
+      <i className={`nf nf-fa-cubes ${styles.previewEnvPodsIcon}`} />
+      <span className={styles.nodeTextSub}>
+        {numPreviewEnvPods} Preview Pod{numPreviewEnvPods === 1 ? "" : "s"}
+      </span>
+    </>
   );
 }
 
