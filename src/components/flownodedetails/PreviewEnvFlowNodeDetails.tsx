@@ -44,14 +44,12 @@ function PreviewEnvFlowNodeDetails({
       />
       <FlowGraph flowNodes={[stepNode]} flowEdges={[]} />
       <h2 className={styles.podResourcesSectionTitle}>Pod Resources</h2>
-      <div className={styles.podResources}>
-        <PreviewEnvPodGrid
-          // The repoOrg and namespace are expected to match
-          namespace={repoOrg}
-          repoUrl={previewEnvStep.repoUrl}
-          repoPath={previewEnvStep.repoPath}
-        />
-      </div>
+      <PreviewEnvPodGrid
+        // The repoOrg and namespace are expected to match
+        namespace={repoOrg}
+        repoUrl={previewEnvStep.repoUrl}
+        repoPath={previewEnvStep.repoPath}
+      />
       <h2 className={styles.deployHistorySectionTitle}>Deployment History</h2>
       <FlowNodeHistory
         isPrFlow={isPrFlow}
