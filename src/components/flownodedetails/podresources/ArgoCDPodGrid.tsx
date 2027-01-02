@@ -14,6 +14,7 @@ import {
   APP_VERSION_LABEL,
   JETTISON_APP_LABEL,
   POD_APP_LABEL,
+  PREVIEW_ENV_URL_ANNOTATION,
 } from "src/utils/resourceUtil.ts";
 import {
   getContainerLogUiUrl,
@@ -101,6 +102,7 @@ function ArgoCDNamespacePodGrid({
           key={pod.metadata.name}
           pod={pod}
           showPodArtifacts={false}
+          showPreviewEnvLink={false}
           lastWorkflowRevision={lastWorkflowRevision}
         />
       ))}
@@ -112,17 +114,21 @@ interface ArgoCDPodProps {
   pod: Pod;
   // Show a link to the pod artifacts (e.g. for integration test pods)
   showPodArtifacts: boolean;
+  // Show a link to the preview environment of the pod
+  showPreviewEnvLink: boolean;
   lastWorkflowRevision: string | undefined;
 }
 function ArgoCDPod({
   pod,
   showPodArtifacts,
+  showPreviewEnvLink,
   lastWorkflowRevision,
 }: ArgoCDPodProps): JSX.Element {
   const { namespace, name: podName } = pod.metadata;
   const { phase: podPhase, containerStatuses } = pod.status;
   const podVersion = pod.metadata.labels?.[APP_VERSION_LABEL];
   const appName = pod.metadata.labels?.[JETTISON_APP_LABEL];
+  const previewEnvUrl = pod.metadata.annotations?.[PREVIEW_ENV_URL_ANNOTATION];
   const numContainers = containerStatuses?.length ?? "-";
   const readyContainers =
     containerStatuses?.reduce(
@@ -211,6 +217,17 @@ function ArgoCDPod({
                 className={`nf nf-fa-external_link ${styles.podGridMenuItemIcon}`}
               />
               View Pod Artifacts
+            </a>
+          )}
+          {showPreviewEnvLink && previewEnvUrl && (
+            <a
+              className={styles.podGridMenuItem}
+              href={`https://${previewEnvUrl}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <i className={`nf nf-fa-eye ${styles.podGridMenuItemIcon}`} />
+              View Preview Environment
             </a>
           )}
         </div>

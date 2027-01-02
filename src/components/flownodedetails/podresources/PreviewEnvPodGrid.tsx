@@ -54,6 +54,7 @@ function PreviewEnvPodGrid({
           key={pod.metadata.name}
           pod={pod}
           showPodArtifacts={false}
+          showPreviewEnvLink={true}
           // Each preview environment has its own revision, so there is no version drift to show
           lastWorkflowRevision={undefined}
         />
