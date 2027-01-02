@@ -68,18 +68,26 @@ interface ContainerLogMessage {
 // SOT: https://github.com/jettisonproj/jettison-controller/blob/main/internal/webserver/resource_subscription_message_handler.go
 const ResourceSubscriptionTypes = {
   pod: "pod",
+  previewEnv: "previewenv",
 } as const;
-type ResourceSubscriptionType =
-  (typeof ResourceSubscriptionTypes)[keyof typeof ResourceSubscriptionTypes];
 
 // SOT: https://github.com/jettisonproj/jettison-controller/blob/main/internal/webserver/webmessage.go
 interface ResourceSubscriptionMessage {
   messageType: typeof FlowMessageTypes.resourceSubscription;
-  messageData: {
-    subscriptionType: ResourceSubscriptionType;
-    namespace: string;
-    name: string;
-  };
+  messageData: PodResourceSubscription | PreviewEnvResourceSubscription;
+}
+
+interface PodResourceSubscription {
+  subscriptionType: typeof ResourceSubscriptionTypes.pod;
+  namespace: string;
+  name: string;
+}
+
+interface PreviewEnvResourceSubscription {
+  subscriptionType: typeof ResourceSubscriptionTypes.previewEnv;
+  namespace: string;
+  repoUrl: string;
+  repoPath: string;
 }
 
 // SOT: https://github.com/jettisonproj/jettison-controller/blob/main/internal/webserver/webmessage.go

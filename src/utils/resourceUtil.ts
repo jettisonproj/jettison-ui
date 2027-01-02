@@ -2,10 +2,30 @@ const APP_VERSION_LABEL = "app.kubernetes.io/version";
 const JETTISON_APP_LABEL = "jettison-app";
 const POD_APP_LABEL = "app";
 const POD_APP_UNDER_TEST_LABEL = "app-under-test";
+const PREVIEW_ENV_REPO_URL_LABEL = "jettison.io/preview-env-deploy-repo-url";
+const PREVIEW_ENV_REPO_PATH_LABEL = "jettison.io/preview-env-deploy-repo-path";
+
+/**
+ * Substitute the characters which are not allowed in k8s label values. For example,
+ * https://github.com/org/repo.git becomes https-github.com-org-repo.git
+ *
+ * SOT: https://github.com/jettisonproj/jettison-controller/blob/main/internal/webserver/resource_subscription_message_handler.go
+ */
+function toLabelValue(value: string): string {
+  return (
+    value
+      .replace(/[^A-Za-z0-9_.-]+/g, "-")
+      // Label values must start and end with an alphanumeric character
+      .replace(/^[_.-]+|[_.-]+$/g, "")
+  );
+}
 
 export {
   APP_VERSION_LABEL,
   JETTISON_APP_LABEL,
   POD_APP_LABEL,
   POD_APP_UNDER_TEST_LABEL,
+  PREVIEW_ENV_REPO_PATH_LABEL,
+  PREVIEW_ENV_REPO_URL_LABEL,
+  toLabelValue,
 };
