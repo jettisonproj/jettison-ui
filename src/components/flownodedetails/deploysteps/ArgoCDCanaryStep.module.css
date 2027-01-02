@@ -4,6 +4,12 @@
   margin-bottom: 20px;
 }
 
+.canaryStepLast {
+  composes: canaryStep;
+
+  margin-bottom: 22px;
+}
+
 .canaryStepContent {
   margin-left: 12px;
   margin-top: 4px;

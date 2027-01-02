@@ -112,8 +112,11 @@ function ArgoCDRolloutPauseStep({
   isLastStep,
   canaryStepDescription,
 }: ArgoCDRolloutPauseStepProps): JSX.Element {
+  const canaryStepClassName = isLastStep
+    ? styles.canaryStepLast
+    : styles.canaryStep;
   return (
-    <div className={styles.canaryStep}>
+    <div className={canaryStepClassName}>
       <CanaryStepStatus
         rolloutAbort={rolloutAbort}
         stepIndex={stepIndex}
@@ -151,8 +154,11 @@ function ArgoCDSetWeightStep({
   isLastStep,
   canaryStepDescription,
 }: ArgoCDSetWeightStepProps): JSX.Element {
+  const canaryStepClassName = isLastStep
+    ? styles.canaryStepLast
+    : styles.canaryStep;
   return (
-    <div className={styles.canaryStep}>
+    <div className={canaryStepClassName}>
       <CanaryStepStatus
         rolloutAbort={rolloutAbort}
         stepIndex={stepIndex}
@@ -188,8 +194,11 @@ function ArgoCDSetCanaryScaleStep({
   isLastStep,
   canaryStepDescription,
 }: ArgoCDSetCanaryScaleStepProps): JSX.Element {
+  const canaryStepClassName = isLastStep
+    ? styles.canaryStepLast
+    : styles.canaryStep;
   return (
-    <div className={styles.canaryStep}>
+    <div className={canaryStepClassName}>
       <CanaryStepStatus
         rolloutAbort={rolloutAbort}
         stepIndex={stepIndex}

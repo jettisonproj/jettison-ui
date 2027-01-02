@@ -55,8 +55,11 @@ function ArgoCDRolloutAnalysisStep({
     return Array.from(nsPods.values());
   }, [pods, rolloutNamespace]);
 
+  const canaryStepClassName = isLastStep
+    ? styles.canaryStepLast
+    : styles.canaryStep;
   return (
-    <div className={styles.canaryStep}>
+    <div className={canaryStepClassName}>
       <CanaryStepStatus
         rolloutAbort={rolloutAbort}
         stepIndex={stepIndex}

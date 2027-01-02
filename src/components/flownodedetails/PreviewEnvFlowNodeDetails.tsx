@@ -2,9 +2,9 @@ import type { JSX } from "react";
 
 import type { FlowNode } from "src/components/flow/graph/FlowGraph.tsx";
 import { FlowGraph } from "src/components/flow/graph/FlowGraph.tsx";
+import styles from "src/components/flownodedetails/FlowNodeDetails.module.css";
 import { FlowNodeHistory } from "src/components/flownodedetails/history/FlowNodeHistory.tsx";
 import { PreviewEnvPodGrid } from "src/components/flownodedetails/podresources/PreviewEnvPodGrid.tsx";
-import styles from "src/components/flownodedetails/PreviewEnvFlowNodeDetails.module.css";
 import { FlowNodeDetailsNavHeader } from "src/components/header/NavHeader.tsx";
 import type { PreviewEnvStep } from "src/data/types/flowTypes.ts";
 import type { Workflow } from "src/data/types/workflowTypes.ts";

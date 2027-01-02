@@ -3,7 +3,7 @@ import { useContext } from "react";
 
 import type { FlowNode } from "src/components/flow/graph/FlowGraph.tsx";
 import { FlowGraph } from "src/components/flow/graph/FlowGraph.tsx";
-import styles from "src/components/flownodedetails/ArgoCDFlowNodeDetails.module.css";
+import styles from "src/components/flownodedetails/FlowNodeDetails.module.css";
 import { ArgoCDDeploySteps } from "src/components/flownodedetails/deploysteps/ArgoCDDeploySteps.tsx";
 import { FlowNodeHistory } from "src/components/flownodedetails/history/FlowNodeHistory.tsx";
 import { ArgoCDPodGrid } from "src/components/flownodedetails/podresources/ArgoCDPodGrid.tsx";
@@ -111,9 +111,7 @@ function ArgoCDPodResources({
 }: ArgoCDPodResourcesProps): JSX.Element {
   return (
     <>
-      <h2 className={styles.podResourcesSectionTitle}>
-        <span>Pod Resources</span>
-      </h2>
+      <h2 className={styles.podResourcesSectionTitle}>Pod Resources</h2>
       <ArgoCDPodGrid
         rolloutResource={rolloutResource}
         lastWorkflowRevision={lastWorkflowRevision}
