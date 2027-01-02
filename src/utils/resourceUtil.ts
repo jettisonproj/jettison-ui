@@ -9,15 +9,17 @@ const PREVIEW_ENV_REPO_PATH_LABEL = "jettison.io/preview-env-deploy-repo-path";
 const PREVIEW_ENV_URL_ANNOTATION = "jettison.io/preview-env-url";
 
 /**
- * Substitute the characters which are not allowed in k8s label values. For example,
- * https://github.com/org/repo.git becomes https-github.com-org-repo.git
+ * Remove the http(s) scheme and the .git suffix, and substitute the characters which are
+ * not allowed in k8s label values. For example,
+ * https://github.com/org/repo.git becomes github.com_org_repo
  *
  * SOT: https://github.com/jettisonproj/jettison-controller/blob/main/internal/webserver/resource_subscription_message_handler.go
  */
 function toLabelValue(value: string): string {
   return (
     value
-      .replace(/[^A-Za-z0-9_.-]+/g, "-")
+      .replace(/^https?:\/\/|\.git$/g, "")
+      .replace(/[^A-Za-z0-9_.-]+/g, "_")
       // Label values must start and end with an alphanumeric character
       .replace(/^[_.-]+|[_.-]+$/g, "")
   );

@@ -11,12 +11,19 @@ import {
 } from "src/utils/resourceUtil.ts";
 
 describe("toLabelValue", () => {
-  it("substitutes invalid characters in a repo url", () => {
+  it("removes the scheme and .git suffix, and substitutes invalid characters in a repo url", () => {
     assert.strictEqual(
       toLabelValue(
         "https://github.com/jettisonproj/rollouts-demo-argo-configs.git",
       ),
-      "https-github.com-jettisonproj-rollouts-demo-argo-configs.git",
+      "github.com_jettisonproj_rollouts-demo-argo-configs",
+    );
+  });
+
+  it("removes the http scheme", () => {
+    assert.strictEqual(
+      toLabelValue("http://gitea.example.com/org/repo.git"),
+      "gitea.example.com_org_repo",
     );
   });
 
@@ -25,7 +32,7 @@ describe("toLabelValue", () => {
   });
 
   it("trims non-alphanumeric characters from the start and end", () => {
-    assert.strictEqual(toLabelValue("./envs/pr/"), "envs-pr");
+    assert.strictEqual(toLabelValue("./envs/pr/"), "envs_pr");
   });
 });
 
@@ -51,21 +58,21 @@ describe("getPreviewEnvPods", () => {
   });
 
   it("returns only the pods matching both the repo url and path", () => {
-    const repoUrlLabel = "https-github.com-org-repo.git";
+    const repoUrlLabel = "github.com_org_repo";
     const matchingPod = getTestPod("matching", {
       [PREVIEW_ENV_REPO_URL_LABEL]: repoUrlLabel,
-      [PREVIEW_ENV_REPO_PATH_LABEL]: "envs-pr",
+      [PREVIEW_ENV_REPO_PATH_LABEL]: "envs_pr",
     });
     const pods = [
       matchingPod,
       getTestPod("no-labels"),
       getTestPod("other-path", {
         [PREVIEW_ENV_REPO_URL_LABEL]: repoUrlLabel,
-        [PREVIEW_ENV_REPO_PATH_LABEL]: "envs-other",
+        [PREVIEW_ENV_REPO_PATH_LABEL]: "envs_other",
       }),
       getTestPod("other-url", {
-        [PREVIEW_ENV_REPO_URL_LABEL]: "https-github.com-org-other.git",
-        [PREVIEW_ENV_REPO_PATH_LABEL]: "envs-pr",
+        [PREVIEW_ENV_REPO_URL_LABEL]: "github.com_org_other",
+        [PREVIEW_ENV_REPO_PATH_LABEL]: "envs_pr",
       }),
     ];
     const namespacePods = new Map(pods.map((pod) => [pod.metadata.name, pod]));
