@@ -6,6 +6,7 @@ const POD_APP_LABEL = "app";
 const POD_APP_UNDER_TEST_LABEL = "app-under-test";
 const PREVIEW_ENV_REPO_URL_LABEL = "jettison.io/preview-env-deploy-repo-url";
 const PREVIEW_ENV_REPO_PATH_LABEL = "jettison.io/preview-env-deploy-repo-path";
+const PREVIEW_ENV_URL_ANNOTATION = "jettison.io/preview-env-url";
 
 /**
  * Substitute the characters which are not allowed in k8s label values. For example,
@@ -56,5 +57,6 @@ export {
   POD_APP_UNDER_TEST_LABEL,
   PREVIEW_ENV_REPO_PATH_LABEL,
   PREVIEW_ENV_REPO_URL_LABEL,
+  PREVIEW_ENV_URL_ANNOTATION,
   toLabelValue,
 };
