@@ -92,7 +92,8 @@ function WorkflowGraphNode({
         />
       );
     }
-    case TemplateNames.PreviewEnv: {
+    case TemplateNames.GiteaPreviewEnv:
+    case TemplateNames.GitHubPreviewEnv: {
       return (
         <FlowGraphNode
           headerClass={className}

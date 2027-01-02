@@ -115,7 +115,8 @@ function getNodeTitleName(node: WorkflowMemoStatusNode): string {
     case TemplateNames.GitHubCheckComplete: {
       return EXIT_NODE_NAME;
     }
-    case TemplateNames.PreviewEnv: {
+    case TemplateNames.GiteaPreviewEnv:
+    case TemplateNames.GitHubPreviewEnv: {
       return PREVIEW_ENV_DISPLAY_NAME;
     }
     default: {

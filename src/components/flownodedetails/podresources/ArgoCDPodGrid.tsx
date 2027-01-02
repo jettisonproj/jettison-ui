@@ -222,7 +222,7 @@ function ArgoCDPod({
           {showPreviewEnvLink && previewEnvUrl && (
             <a
               className={styles.podGridMenuItem}
-              href={`https://${previewEnvUrl}`}
+              href={previewEnvUrl}
               target="_blank"
               rel="noreferrer"
             >

@@ -168,7 +168,8 @@ const TemplateNames = {
   ArgoCDGitHub: "deploy-step-argocd-github",
   GiteaCreatePR: "deploy-step-create-gitea-pr",
   GitHubCreatePR: "deploy-step-create-github-pr",
-  PreviewEnv: "deploy-step-preview-env",
+  GiteaPreviewEnv: "deploy-step-gitea-preview-env",
+  GitHubPreviewEnv: "deploy-step-github-preview-env",
 } as const;
 type TemplateName = (typeof TemplateNames)[keyof typeof TemplateNames];
 const TemplateNameValues: TemplateName[] = Object.values(TemplateNames);
