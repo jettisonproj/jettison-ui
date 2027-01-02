@@ -1,0 +1,16 @@
+.podResourcesSectionTitle {
+  width: var(--content-width);
+  padding-top: 33px;
+  margin-top: 33px;
+  margin-bottom: 10px;
+}
+
+.podResources {
+  width: var(--content-width);
+}
+
+.deployHistorySectionTitle {
+  min-width: var(--content-width);
+  padding-top: 33px;
+  padding-bottom: 26px;
+}

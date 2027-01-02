@@ -19,11 +19,7 @@ import {
   PREVIEW_ENV_DISPLAY_NAME,
   getStepDetailsLink,
 } from "src/utils/flowUtil.ts";
-import {
-  PREVIEW_ENV_REPO_PATH_LABEL,
-  PREVIEW_ENV_REPO_URL_LABEL,
-  toLabelValue,
-} from "src/utils/resourceUtil.ts";
+import { getPreviewEnvPods } from "src/utils/resourceUtil.ts";
 import { getLastWorkflowNodeForStep } from "src/utils/workflowUtil.ts";
 
 interface FlowGraphPreviewEnvStepProps {
@@ -131,24 +127,10 @@ function FlowGraphPreviewEnvCount({
   }, [flowWebSocket, namespace, repoUrl, repoPath]);
 
   const namespacePods = pods?.get(namespace);
-  const numPreviewEnvs = useMemo(() => {
-    if (namespacePods == null) {
-      return 0;
-    }
-    const repoUrlLabel = toLabelValue(repoUrl);
-    const repoPathLabel = toLabelValue(repoPath);
-    return Array.from(namespacePods.values()).filter((namespacePod) => {
-      const { labels: podLabels } = namespacePod.metadata;
-      if (podLabels == null) {
-        return false;
-      }
-
-      return (
-        podLabels[PREVIEW_ENV_REPO_URL_LABEL] === repoUrlLabel &&
-        podLabels[PREVIEW_ENV_REPO_PATH_LABEL] === repoPathLabel
-      );
-    }).length;
-  }, [namespacePods, repoUrl, repoPath]);
+  const numPreviewEnvs = useMemo(
+    () => getPreviewEnvPods(namespacePods, repoUrl, repoPath).length,
+    [namespacePods, repoUrl, repoPath],
+  );
 
   return (
     <span className={styles.nodeTextSub}>
