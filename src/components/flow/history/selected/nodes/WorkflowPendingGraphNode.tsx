@@ -57,7 +57,7 @@ function WorkflowPendingGraphNode({
         <FlowGraphNode
           headerClass={className}
           headerLink={`${workflowBaseUrl}?node=${flowDefaultStepName(nodePendingCreation)}`}
-          titleIcon={`nf nf-fa-cubes ${styles.k8sIcon}`}
+          titleIcon={`nf nf-fa-cubes ${styles.previewEnvIcon}`}
           titleText={PREVIEW_ENV_DISPLAY_NAME}
         />
       );

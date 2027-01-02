@@ -8,6 +8,8 @@ declare const styles: {
   readonly createPrIcon: string;
   readonly infraIcon: string;
   readonly k8sIcon: string;
+  readonly previewEnvIcon: string;
+  readonly previewEnvPodsIcon: string;
   readonly loadingIcon: string;
   readonly nodeDivider: string;
   readonly nodeLinkSub: string;

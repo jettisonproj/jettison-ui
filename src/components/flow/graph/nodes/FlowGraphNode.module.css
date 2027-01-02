@@ -141,6 +141,17 @@
   margin-right: 7px;
 }
 
+.previewEnvIcon {
+  color: #1c5edf;
+  font-size: 19px;
+  margin-right: 7px;
+}
+
+.previewEnvPodsIcon {
+  font-size: 13px;
+  vertical-align: text-top;
+}
+
 .userIcon {
   font-size: 12px;
   margin-left: 7px;

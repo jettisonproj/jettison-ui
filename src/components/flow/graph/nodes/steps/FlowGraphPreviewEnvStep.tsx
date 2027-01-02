@@ -44,7 +44,7 @@ function FlowGraphPreviewEnvStep({
     <FlowGraphNode
       headerClass={styles.nodeRowHeader}
       headerLink={stepDetailsLink}
-      titleIcon={`nf nf-fa-cubes ${styles.k8sIcon}`}
+      titleIcon={`nf nf-fa-cubes ${styles.previewEnvIcon}`}
       titleText={PREVIEW_ENV_DISPLAY_NAME}
     >
       <FlowGraphPreviewEnvNode
@@ -89,7 +89,7 @@ function FlowGraphPreviewEnvNode({
       />
       <div className={styles.nodeDivider} />
       <Link className={styles.nodeRowLink} to={stepDetailsLink}>
-        <i className={`nf nf-fa-cubes ${styles.k8sIcon}`} />
+        <i className={`nf nf-fa-cubes ${styles.previewEnvPodsIcon}`} />
         <FlowGraphPreviewEnvCount
           // The repoOrg and namespace are expected to match
           namespace={repoOrg}
@@ -127,14 +127,14 @@ function FlowGraphPreviewEnvCount({
   }, [flowWebSocket, namespace, repoUrl, repoPath]);
 
   const namespacePods = pods?.get(namespace);
-  const numPreviewEnvs = useMemo(
+  const numPreviewEnvPods = useMemo(
     () => getPreviewEnvPods(namespacePods, repoUrl, repoPath).length,
     [namespacePods, repoUrl, repoPath],
   );
 
   return (
     <span className={styles.nodeTextSub}>
-      {numPreviewEnvs} Preview Environment{numPreviewEnvs === 1 ? "" : "s"}
+      {numPreviewEnvPods} Preview Pod{numPreviewEnvPods === 1 ? "" : "s"}
     </span>
   );
 }
