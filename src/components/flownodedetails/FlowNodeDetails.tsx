@@ -9,6 +9,7 @@ import {
 import { FlowGraph } from "src/components/flow/graph/FlowGraph.tsx";
 import { ArgoCDFlowNodeDetails } from "src/components/flownodedetails/ArgoCDFlowNodeDetails.tsx";
 import { FlowNodeHistory } from "src/components/flownodedetails/history/FlowNodeHistory.tsx";
+import { PreviewEnvFlowNodeDetails } from "src/components/flownodedetails/PreviewEnvFlowNodeDetails.tsx";
 import { Header } from "src/components/header/Header.tsx";
 import { FlowNodeDetailsNavHeader } from "src/components/header/NavHeader.tsx";
 import { LoadIcon } from "src/components/icons/LoadIcon.tsx";
@@ -247,6 +248,22 @@ function FlowNodeWorkflowDetails({
           stepNode={stepNode}
           sortedWorkflows={sortedWorkflows}
           argoCdStep={step}
+        />
+      );
+    }
+    if (step.stepSource === StepSources.PreviewEnv) {
+      return (
+        <PreviewEnvFlowNodeDetails
+          repoOrg={repoOrg}
+          repoName={repoName}
+          nodeName={nodeName}
+          isPrFlow={isPrFlow}
+          isGiteaFlow={isGiteaFlow}
+          flowNodeBaseUrl={flowNodeBaseUrl}
+          selectedWorkflow={selectedWorkflow}
+          stepNode={stepNode}
+          sortedWorkflows={sortedWorkflows}
+          previewEnvStep={step}
         />
       );
     }

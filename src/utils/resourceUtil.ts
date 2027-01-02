@@ -1,3 +1,5 @@
+import type { Pod } from "src/data/types/podTypes.ts";
+
 const APP_VERSION_LABEL = "app.kubernetes.io/version";
 const JETTISON_APP_LABEL = "jettison-app";
 const POD_APP_LABEL = "app";
@@ -20,8 +22,35 @@ function toLabelValue(value: string): string {
   );
 }
 
+/**
+ * Get the pods which belong to the preview environments for the specified deploy repo
+ */
+function getPreviewEnvPods(
+  namespacePods: Map<string, Pod> | undefined,
+  repoUrl: string,
+  repoPath: string,
+): Pod[] {
+  if (namespacePods == null) {
+    return [];
+  }
+  const repoUrlLabel = toLabelValue(repoUrl);
+  const repoPathLabel = toLabelValue(repoPath);
+  return Array.from(namespacePods.values()).filter((namespacePod) => {
+    const { labels: podLabels } = namespacePod.metadata;
+    if (podLabels == null) {
+      return false;
+    }
+
+    return (
+      podLabels[PREVIEW_ENV_REPO_URL_LABEL] === repoUrlLabel &&
+      podLabels[PREVIEW_ENV_REPO_PATH_LABEL] === repoPathLabel
+    );
+  });
+}
+
 export {
   APP_VERSION_LABEL,
+  getPreviewEnvPods,
   JETTISON_APP_LABEL,
   POD_APP_LABEL,
   POD_APP_UNDER_TEST_LABEL,

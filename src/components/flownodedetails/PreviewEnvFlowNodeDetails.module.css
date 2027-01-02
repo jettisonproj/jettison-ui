@@ -1,0 +1,12 @@
+.podResourcesSectionTitle {
+  width: var(--content-width);
+  padding-top: 33px;
+  margin-top: 33px;
+  margin-bottom: 10px;
+}
+
+/* Separate the pod resources from the history items below */
+.podResources {
+  width: var(--content-width);
+  margin-bottom: 33px;
+}
